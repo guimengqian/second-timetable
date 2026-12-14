@@ -10,13 +10,15 @@ import random
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets", "art")
 os.makedirs(OUT, exist_ok=True)
 
-CHALK = "#e8edf1"
-BLUE = "#7fa3b5"
-BLUE_D = "#4f7385"
-CORAL = "#c96b6b"
-PINK = "#e7a9a4"
-NAVY = "#142232"
-YELLOW = "#f3e3a0"
+# 第二版：浅色纸张底。CHALK 是“笔迹色”（深墨），NAVY 是“底色”（纸）。
+CHALK = "#27323d"
+BLUE = "#5f8da3"
+BLUE_D = "#cfe0e6"
+CORAL = "#cf6a55"
+PINK = "#f0b8a8"
+NAVY = "#f7f3ea"
+YELLOW = "#f4d77e"
+PANEL = "#ebe6d9"
 
 FONT = "PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif"
 HAND = "Kaiti SC, STKaiti, KaiTi, serif"
@@ -219,8 +221,8 @@ def avatar(name, hair, glasses, accent, emblem):
 def make_avatars():
     # 林禾：新闻学大四，抱笔记本电脑（自学数据）
     avatar("linhe", "pony", False, CHALK, lambda p: p.rect(70, 150, 60, 34, w=2) + p.line((64, 186), (136, 186), w=2))
-    # 周屿：会计学转修新闻学辅修，戴眼镜，胸前一叠课表
-    avatar("zhouyu", "short", True, CHALK, lambda p: p.rect(76, 148, 48, 40, w=2) + p.line((82, 160), (118, 160), w=1.4) + p.line((82, 170), (118, 170), w=1.4) + p.line((82, 180), (108, 180), w=1.4))
+    # 周屿：人大新闻学院本科生，辅修经济学，戴眼镜，胸前一张折线图
+    avatar("zhouyu", "short", True, CHALK, lambda p: p.rect(74, 148, 52, 40, w=2) + p.curve([(80, 182), (92, 172), (102, 176), (112, 160), (121, 154)], w=1.6) + p.line((80, 184), (122, 184), w=1.2))
     # 苏棠：北大新传，赴深圳/英国修金融，背包
     avatar("sutang", "bob", False, CHALK, lambda p: p.line((60, 136), (120, 200), w=2.2) + p.ellipse(132, 168, 14, 10, w=1.6))
 
@@ -294,9 +296,9 @@ def make_clippings():
     t = ""
     clips = [
         (90, 60, -6, "中国传媒大学 · 2025.05.10", "“四个一批”专业建设推进会", "全校共16个专业实施关停并转"),
-        (520, 40, 5, "教育部 · 2025.04.22", "2024年度备案和审批结果", "停招专业点2220个"),
+        (520, 40, 5, "教育部备案结果 · 2019—2022", "新闻传播学类专业点", "撤销92个，广告学占40个"),
         (150, 380, 3, "清华大学 · 2023.11.22", "停招专业名单", "广告学，不招生"),
-        (560, 400, -4, "教育部 · 2025.04.22", "撤销、停招专业点数", "大幅超过增设专业点数"),
+        (560, 400, -4, "教育部备案结果 · 2019—2024", "网络与新媒体", "新增170个，只撤销2个"),
     ]
     for (x, y, rot, src, h1, h2) in clips:
         w, h = 430, 280
@@ -352,7 +354,7 @@ def make_ch2():
     # 门框
     g += pen.poly([(640, 900), (640, 260), (960, 260), (960, 900)], w=3.2, closed=False)
     # 半开的门扇（透视）
-    door = f'<path d="M960,262 L1130,200 L1130,960 L960,900 Z" fill="#26384a"/>'
+    door = f'<path d="M960,262 L1130,200 L1130,960 L960,900 Z" fill="{PANEL}"/>'
     g += pen.poly([(960, 262), (1130, 200), (1130, 960), (960, 900)], w=2.6)
     g += pen.ellipse(1105, 600, 7, 9, w=2)
     # 门里的光
@@ -405,7 +407,7 @@ def make_ch4():
             g += pen.rect(x, y, 48, 30, w=1.6)
     # 地面排线
     g += pen.hatch(170, 600, 260, 120, gap=12, angle=-35, op=0.25)
-    board = f'<rect x="200" y="285" width="200" height="70" fill="#2e4a3e" opacity=".8"/>'
+    board = f'<rect x="200" y="285" width="200" height="70" fill="#3f5b4f" opacity=".85"/>'
     body = beam + board + f'<g filter="url(#chalk)">{g}</g>'
     svg("ch4.svg", W, H, body)
 
@@ -535,7 +537,7 @@ def make_weekmap():
 def make_notebook():
     W, H = 360, 520
     pen = Pen(seed=101, jitter=1.0)
-    paper = f'<rect x="30" y="20" width="310" height="480" fill="#d3dae0" opacity=".94" filter="url(#soft)"/>'
+    paper = f'<rect x="30" y="20" width="310" height="480" fill="#fffdf7" opacity=".97" filter="url(#soft)"/>'
     g = pen.rect(30, 20, 310, 480, w=2)
     grid = ""
     for k in range(1, 24):
@@ -587,7 +589,7 @@ def make_staircase():
     for k in range(12):
         y = 960 - k * 34
         half = 170 - k * 6
-        fill += f'<rect x="{600 - half}" y="{y - 34}" width="{half * 2}" height="34" fill="#2a3d50"/>'
+        fill += f'<rect x="{600 - half}" y="{y - 34}" width="{half * 2}" height="34" fill="{PANEL}"/>'
         g += pen.rect(600 - half, y - 34, half * 2, 34, w=1.8)
     top = 960 - 12 * 34
     # 三条分岔
@@ -598,7 +600,7 @@ def make_staircase():
         for k in range(n):
             nx = x + sgn * 34
             ny = y - 30
-            fill += f'<rect x="{min(x, nx)}" y="{ny}" width="100" height="30" fill="#2a3d50"/>'
+            fill += f'<rect x="{min(x, nx)}" y="{ny}" width="100" height="30" fill="{PANEL}"/>'
             g += pen.rect(min(x, nx), ny, 100, 30, w=1.5)
             x, y = nx, ny
         doors.append((x + 50, y))
@@ -612,7 +614,55 @@ def make_staircase():
     return doors
 
 
+# ---------------------------------------------------------------- 封面：“困”
+def make_kun():
+    """“困”字：外框“口”是一张周课表，里面的“木”是一个张开手臂的人。
+    第二张课表的格子（class="kun-cell"，data-i 为出现顺序）由页面随滚动逐个点亮。"""
+    W = H = 1000
+    pen = Pen(seed=131, jitter=2.2)
+    x0, y0, x1, y1 = 90, 120, 910, 930
+    cols, rows = 7, 6
+    cw, rh = (x1 - x0) / cols, (y1 - y0 - 60) / rows
+    gy = y0 + 60
+    grid = ""
+    for i in range(1, cols):
+        grid += pen.line((x0 + i * cw, y0 + 6), (x0 + i * cw, y1 - 6), w=1.3, op=0.35, passes=1)
+    for j in range(rows):
+        grid += pen.line((x0 + 6, gy + j * rh), (x1 - 6, gy + j * rh), w=1.3, op=0.35, passes=1)
+    days = ["一", "二", "三", "四", "五", "六", "日"]
+    labels = "".join(text(x0 + i * cw + cw / 2, y0 + 42, d, 24, CHALK, "middle", op=0.55) for i, d in enumerate(days))
+    # 第二张课表：晚间、周末与深夜（避开中间的人形）
+    cells = [((0, 4), "辅修·晚"), ((6, 4), "辅修·晚"), ((5, 0), "Python"), ((6, 0), "SQL"), ((0, 5), "网课 23:00"),
+             ((5, 2), "作品集"), ((6, 3), "统计学"), ((1, 5), "实习日报"), ((5, 5), "考研"), ((0, 0), "实习"),
+             ((6, 5), "深圳→英国"), ((1, 0), "实习"), ((5, 4), "大模型"), ((0, 3), "金融课")]
+    fills = ""
+    for k, ((c, r), t) in enumerate(cells):
+        x, y = x0 + c * cw + 7, gy + r * rh + 7
+        fills += (f'<g class="kun-cell" data-i="{k}"><rect x="{x:.0f}" y="{y:.0f}" width="{cw - 14:.0f}" height="{rh - 14:.0f}" rx="6" fill="{CORAL}" opacity=".88" filter="url(#brush)"/>'
+                  + text(x + (cw - 14) / 2, y + (rh - 14) / 2 + 8, t, 21, "#fff", "middle", weight=600) + '</g>')
+    # 第一张课表：白天的主修课（淡蓝，静态）
+    first = [(1, 1), (2, 1), (3, 0), (4, 1), (2, 2), (4, 2), (1, 3), (3, 3)]
+    base = "".join(f'<rect x="{x0 + c * cw + 7:.0f}" y="{gy + r * rh + 7:.0f}" width="{cw - 14:.0f}" height="{rh - 14:.0f}" rx="6" fill="{BLUE}" opacity=".22"/>' for c, r in first)
+    # 外框“口”
+    frame = ""
+    for k in range(3):
+        frame += pen.poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], w=9 - k * 2, passes=1)
+    # 人形“木”：头、横（手臂）、竖（身体）、撇捺（双腿）
+    ink = Pen(seed=137, jitter=1.4)
+    cx = 500
+    person = ink.ellipse(cx, 300, 46, 50, w=7)
+    person += ink.line((250, 430), (750, 410), w=13)              # 一
+    person += ink.line((cx, 352), (cx + 4, 860), w=13)            # 丨
+    person += ink.curve([(cx - 6, 520), (430, 650), (330, 790), (250, 850)], w=12)   # 丿
+    person += ink.curve([(cx + 8, 520), (580, 660), (680, 790), (760, 845)], w=12)   # 丶
+    body = (f'{base}<g filter="url(#soft)">{fills}</g>{labels}'
+            f'<g filter="url(#chalk)">{grid}{frame}</g>'
+            f'<g class="kun-person" filter="url(#chalk)">{person}</g>')
+    svg("kun.svg", W, H, body)
+
+
 if __name__ == "__main__":
+    make_kun()
     make_avatars()
     make_cover()
     make_phone()

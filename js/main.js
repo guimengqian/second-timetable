@@ -7,14 +7,18 @@
     motion: $$('.cover-art, .cover-title, .cover-sub, .scroll-cue, .phone', sc), p: -1, step: -2
   }));
   window.sceneHooks = [];
-  const cast = $('#cast'), nav = $('#chapnav'), cover = $('.cover');
+  // ?review 高亮待访谈核实的文字；?nomock 隐藏示意数据
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('review')) document.body.classList.add('review');
+  if (qs.has('nomock')) document.body.classList.add('no-mock');
+  const cast = $('#cast'), nav = $('#chapnav'), bar = $('#topbar'), readbar = $('#readbar'), cover = $('.cover');
   const castItems = $$('#cast li'), navLinks = $$('#chapnav a');
   const sections = $$('main > .sec'), mentions = $$('.who[data-p], .quote-wall [data-p]').filter(m => !m.closest('[data-progress]'));
-  const week = $('#week'), lightCover = $('#s4 .chapter-cover');
+  const week = $('#week');
   const geometry = new Map();
-  let dirty = true, queued = false, vh = innerHeight, shown = false, active = '', light = false;
+  let dirty = true, queued = false, vh = innerHeight, shown = false, active = '', docH = 1;
   const clamp = v => Math.max(0, Math.min(1, v));
-  const measured = [...new Set([...scenes.map(s => s.sc), ...sections, ...mentions, cover, week, lightCover])].filter(Boolean);
+  const measured = [...new Set([...scenes.map(s => s.sc), ...sections, ...mentions, cover, week])].filter(Boolean);
   function measure() {
     const y = scrollY;
     vh = document.documentElement.clientHeight;
@@ -23,6 +27,7 @@
       geometry.set(el, {top: r.top + y, bottom: r.bottom + y, height: r.height});
     }
     for (const s of scenes) s.stickyHeight = s.sticky.clientHeight;
+    docH = Math.max(1, document.documentElement.scrollHeight - vh);
     dirty = false;
   }
   function closeCards() {
@@ -58,8 +63,8 @@
     }
     const past = geometry.get(cover).bottom < y + vh * .6;
     if (past !== shown) {
-      nav.classList.toggle('show', past); cast.classList.toggle('show', past);
-      nav.inert = cast.inert = !past;
+      bar.classList.toggle('show', past);
+      if (cast) { cast.classList.toggle('show', past); cast.inert = !past; }
       if (!past) closeCards();
       shown = past;
     }
@@ -72,15 +77,13 @@
         if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
       });
       active = cur;
+      nav.querySelector('a.on')?.scrollIntoView({block: 'nearest', inline: 'center'});
     }
-    const isLight = geometry.get(lightCover).bottom < y + vh * .5;
-    if (light !== isLight) { document.body.classList.toggle('is-light', isLight); light = isLight; }
+    readbar.style.setProperty('--read', (y / docH).toFixed(4));
     for (const m of mentions) {
       const r = geometry.get(m);
       if (r.bottom > y + vh * .18 && r.top < y + vh * .82) lit.add(m.dataset.p);
     }
-    const w = geometry.get(week);
-    if (w && w.top < y + vh * .5 && w.bottom > y + vh * .5) lit.add(week.dataset.who || 'linhe');
     castItems.forEach(li => {
       const on = lit.has(li.dataset.p);
       if (on !== li.classList.contains('lit')) li.classList.toggle('lit', on);
@@ -96,7 +99,7 @@
   scenes.forEach(s => resize.observe(s.sc));
   document.fonts.ready.then(window.refreshScroll);
   $$('img').forEach(img => img.addEventListener('load', window.refreshScroll, {once: true}));
-  nav.inert = cast.inert = true;
+  if (cast) cast.inert = true;
 
   castItems.forEach((li, i) => {
     li.setAttribute('role', 'button'); li.setAttribute('aria-expanded', 'false');
@@ -109,10 +112,27 @@
     li.addEventListener('click', toggle);
     li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   });
-  document.addEventListener('pointerdown', e => { if (!cast.contains(e.target)) closeCards(); }, {passive: true});
+  document.addEventListener('pointerdown', e => { if (cast && !cast.contains(e.target)) closeCards(); }, {passive: true});
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCards(); });
 
-  $$('.content > p, .content > figure, .content > blockquote, .cases article, .quote-wall blockquote').forEach(el => el.classList.add('fade'));
+  $$('.content > p, .content > figure, .wide > figure, .content > blockquote, .stats, .cases article, .quote-wall blockquote').forEach(el => el.classList.add('fade'));
+
+  // ---------------------------------------------------------- 封面“困”：格子随滚动被第二张课表填满
+  const kun = $('#kun');
+  if (kun) fetch('assets/art/kun.svg').then(r => r.text()).then(svgText => {
+    kun.insertAdjacentHTML('afterbegin', svgText);
+    const svgEl = kun.querySelector('svg'); svgEl.setAttribute('aria-hidden', 'true'); svgEl.removeAttribute('width'); svgEl.removeAttribute('height');
+    const cells = [...kun.querySelectorAll('.kun-cell')].sort((a, b) => a.dataset.i - b.dataset.i);
+    let lastN = -1;
+    const paint = p => {
+      const n = Math.min(cells.length, Math.floor((p + .06) / .5 * cells.length));
+      if (n === lastN) return; lastN = n;
+      cells.forEach((c, i) => c.classList.toggle('in', i < n));
+      kun.classList.toggle('tight', n >= cells.length);
+    };
+    window.sceneHooks.push((sc, p) => { if (sc === cover) paint(p); });
+    paint(0); window.refreshScroll();
+  });
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {rootMargin: '0px 0px 80px 0px'});

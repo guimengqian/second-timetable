@@ -6,6 +6,7 @@
 import csv
 import json
 import os
+import re
 from collections import Counter, defaultdict
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -21,6 +22,23 @@ SKILLS = ["写作表达", "新闻采编与判断", "选题策划", "视频与视
           "用户与传播效果", "视觉与设计", "数据分析与指标", "编程与数据工具", "AI工具与大模型", "沟通协作（通用）"]
 
 
+# 第二版：五类雇主；互联网按内容岗、数据分析岗分列
+GROUPS = [
+    ("中央媒体", "中央媒体", "央媒"),
+    ("体制内", "地方媒体·事业单位·国企", "地方|国企"),
+    ("市场化媒体", "市场化媒体", "市场化"),
+    ("私企与外企", "私企与外企", "私企|外企"),
+    ("互联网·内容岗", "互联网·内容岗", "互联网|内容"),
+    ("互联网·数据岗", "互联网·数据岗", "互联网|数据"),
+]
+BANDS = {"写作表达": "新闻本领", "新闻采编与判断": "新闻本领", "选题策划": "新闻本领",
+         "视频与视听制作": "视听与平台", "平台与账号运营": "视听与平台", "视觉与设计": "视听与平台",
+         "外语": "语言与行业", "财经与商业知识": "语言与行业", "用户与传播效果": "语言与行业",
+         "数据分析与指标": "数据与技术", "编程与数据工具": "数据与技术", "AI工具与大模型": "数据与技术",
+         "沟通协作（通用）": "通用"}
+BAND_ORDER = ["新闻本领", "视听与平台", "语言与行业", "数据与技术", "通用"]
+
+
 def group_of(row):
     if row["group"] == "互联网大厂":
         return "互联网·数据岗" if row["job_category"] == "数据分析" else "互联网·内容岗"
@@ -30,52 +48,34 @@ def group_of(row):
 def jobs_block():
     m = read(R("jd_skill_matrix.csv"))
     jd = {x["id"]: x for x in read(R("jd_all.csv"))}
-    groups = ["中央媒体", "市场化媒体", "互联网·内容岗", "互联网·数据岗"]
     by = defaultdict(list)
     for x in m:
         by[group_of(x)].append(x)
-    skills = []
-    for s in SKILLS:
-        skills.append({"skill": s, **{g: sum(int(x[s]) for x in by[g]) for g in groups}})
-    n = {g: len(by[g]) for g in groups}
+    groups = [{"key": k, "label": lab, "short": sh, "n": len(by[k])} for k, lab, sh in GROUPS if by[k]]
+    heat = [{"skill": s, "band": BANDS[s], "groups": [{"group": g["key"], "k": sum(int(x[s]) for x in by[g["key"]]), "n": g["n"]} for g in groups]}
+            for s in sorted(SKILLS, key=lambda k: BAND_ORDER.index(BANDS[k]))]
 
-    # 三类雇主（词云圈）：互联网合并
+    # 专业门槛：互联网合并为一行
     big = defaultdict(list)
     for x in m:
         big[x["group"]].append(x)
-    circles = []
-    for g in ["中央媒体", "市场化媒体", "互联网大厂"]:
-        circles.append({"group": g, "n": len(big[g]),
-                        "words": sorted([{"skill": s, "count": sum(int(x[s]) for x in big[g])} for s in SKILLS],
-                                        key=lambda d: -d["count"])})
-
-    # 专业门槛
+    labels = {"体制内": "地方媒体·事业单位·国企", "互联网大厂": "互联网大厂"}
     majors = []
-    for g in ["中央媒体", "市场化媒体", "互联网大厂"]:
-        rows = big[g]
+    for g in ["中央媒体", "体制内", "市场化媒体", "私企与外企", "互联网大厂"]:
+        rows = big.get(g)
+        if not rows:
+            continue
         c = Counter(x["专业表述"] for x in rows)
-        majors.append({"group": g, "n": len(rows),
+        majors.append({"group": g, "label": labels.get(g, g), "n": len(rows),
                        "限定": c.get("专业限定", 0), "优先": c.get("专业优先", 0),
                        "未提或不限": c.get("未提专业", 0) + c.get("专业不限", 0),
                        "点名新传": sum(int(x["提到新闻传播"]) for x in rows),
                        "点名理工数统计算机": sum(int(x["提到理工数统计算机"]) for x in rows)})
-
-    # 样本构成
-    comp = Counter((x["group"], x["job_category"]) for x in m)
     rtype = Counter(x["recruit_type"] for x in jd.values())
     dates = sorted(x["publish_date"] for x in jd.values() if x["publish_date"])
-    employers = len(set(x["employer"].split("（")[0] for x in jd.values()))
-    return {
-        "n_total": len(m), "n": n, "groups": groups, "skills": skills, "circles": circles, "majors": majors,
-        "composition": [{"group": g, "category": c, "n": k} for (g, c), k in sorted(comp.items())],
-        "recruit_type": dict(rtype), "date_range": [dates[0], dates[-1]], "n_dated": len(dates),
-        "n_employers": employers,
-        "coding_check": {
-            "method": "以关键词规则独立复核人工编码，计算 Cohen's κ",
-            "AI工具与大模型": 0.78, "数据分析与指标": 0.92, "编程与数据工具": 1.00, "新闻采编与判断": 0.73,
-            "note": "分歧均为语义差异（如“AI”指 Adobe Illustrator、“人工智能”作为报道领域），保留人工编码",
-        },
-    }
+    employers = len(set(re.split(r"[（(]", x["employer"])[0].strip() for x in jd.values()))
+    return {"n_total": len(m), "groups": groups, "heat": heat, "majors": majors,
+            "recruit_type": dict(rtype), "date_range": [dates[0], dates[-1]], "n_dated": len(dates), "n_employers": employers}
 
 
 # 失眠段落里弹出的招聘原文（id 对应 research/jd_all.csv）
@@ -109,11 +109,6 @@ def courses_block():
 
 # 无法由 CSV 计算、直接取自公开原文的数字（附来源）
 MANUAL = {
-    "moe_2024": {
-        "label": "2024年度", "停招": 2220, "新增": 1839, "撤销": 1428, "调整门类或年限": 157, "布点总数": "6.28万",
-        "src": "http://www.moe.gov.cn/jyb_xwfb/s271/202504/t20250422_1188246.html",
-        "src2": "http://www.moe.gov.cn/srcsite/A08/moe_1034/s4930/202504/t20250422_1188239.html",
-    },
     "moe_0503_2024": {
         "total": 44,
         "by_major": [["网络与新媒体", 23], ["国际新闻与传播", 7], ["传播学", 6], ["数字出版", 4], ["时尚传播", 3], ["新闻学", 1]],
@@ -191,6 +186,72 @@ def moe_0503(rows):
     return {"moe_0503_years": out, "moe_0503_facts": facts}
 
 
+def surveys_block():
+    rows = read(R("surveys", "surveys.csv"))
+    out = []
+    for r in rows:
+        key = (r["survey"], r["year"], r["question"])
+        g = next((g for g in out if (g["survey"], g["year"], g["question"]) == key), None)
+        if not g:
+            g = {"survey": r["survey"], "year": r["year"], "sample": r["sample"], "question": r["question"], "url": r["url"], "items": []}
+            out.append(g)
+        g["items"].append({"item": r["item"], "pct": float(r["pct"])})
+    return out
+
+
+def students_block():
+    """公开报道中的学生原话（research/voices/students.jsonl），按 students_selected.txt 选取。"""
+    path = R("voices", "students.jsonl")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(l) for l in f if l.strip()]
+    keep = R("voices", "students_selected.txt")
+    if os.path.exists(keep):
+        ids = [l.split("#")[0].strip() for l in open(keep, encoding="utf-8") if l.split("#")[0].strip()]
+        rows = [next(r for r in rows if r["id"] == i) for i in ids]
+    return rows
+
+
+def recognition_block():
+    rows = read(R("recognition.csv"))
+    creds, gates = [], []
+    for r in rows:
+        if r["credential"] not in creds: creds.append(r["credential"])
+        if r["gate"] not in gates: gates.append(r["gate"])
+    return {"credentials": creds, "gates": gates, "cells": rows}
+
+
+def paths_block():
+    path = R("paths", "paths.csv")
+    if not os.path.exists(path):
+        return None
+    rows = read(path)
+    for r in rows:
+        for k in ("credits", "hours", "fee", "months"):
+            r[k] = float(r[k]) if r[k] else None
+            if r[k] is not None and r[k].is_integer():
+                r[k] = int(r[k])
+    srcs = sorted({r["src_name"] for r in rows if r.get("src_name")})
+    return {"rows": rows, "src": "；".join(srcs)}
+
+
+def voices_block():
+    path = R("voices", "voices.jsonl")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(l) for l in f if l.strip()]
+    keep = R("voices", "selected.txt")
+    if os.path.exists(keep):
+        ids = [l.strip() for l in open(keep, encoding="utf-8") if l.strip() and not l.startswith("#")]
+        rows = [next(r for r in rows if r["id"] == i) for i in ids]
+    return rows
+
+
+def kunbox_block():
+    return read(R("kunbox.csv"))
+
 def main():
     story = json.load(open(os.path.join(ROOT, "story-data.json"), encoding="utf-8"))
     data = {
@@ -201,6 +262,12 @@ def main():
         "costs": story["costs"],
         **MANUAL,
     }
+    data["surveys"] = surveys_block()
+    data["students"] = students_block()
+    data["recognition"] = recognition_block()
+    data["paths"] = paths_block()
+    data["voices"] = voices_block()
+    data["kunbox"] = kunbox_block()
     rows_path = os.path.join(ROOT, "research", "moe", "moe_0503_rows.csv")
     if os.path.exists(rows_path):
         data.update(moe_0503(read(rows_path)))
@@ -208,7 +275,7 @@ def main():
     with open(os.path.join(ROOT, "assets", "data", "story.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     j = data["jobs"]
-    print("JD", j["n_total"], j["n"], "employers", j["n_employers"], j["date_range"], j["recruit_type"])
+    print("JD", j["n_total"], [(g["key"], g["n"]) for g in j["groups"]], "employers", j["n_employers"], j["date_range"], j["recruit_type"])
     for mrow in j["majors"]:
         print(mrow)
 

@@ -4,60 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>新传的第二张课表之困：专业之外，我们还在做些什么？</title>
-<meta name="description" content="专业在被改写，新课先写给下一届。从53条招聘启事、教育部专业备案结果到两校43门课程，追踪新传学生如何自己补上“第二张课表”。">
+<meta name="description" content="从100条招聘启事、专业备案、学校简章到公开调查，追踪新传学生如何在专业之外补上“第二张课表”，困在哪里，值不值得。">
 <meta property="og:title" content="新传的第二张课表之困：专业之外，我们还在做些什么？">
-<meta property="og:description" content="专业在被改写，新课先写给下一届。在读的学生，只能自己补上第二张课表。">
+<meta property="og:description" content="招聘启事要的是一张更长的清单。在读的学生，只能自己补上第二张课表。">
 <meta property="og:image" content="assets/art/og.jpg">
 <meta property="og:type" content="article">
-<meta name="theme-color" content="#142232">
+<meta name="theme-color" content="#f7f3ea">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/longcang-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/main.css?v=20261120">
+<link rel="stylesheet" href="css/main.css?v=20261214e">
 <script src="vendor/d3.min.js" defer></script>
-<script src="js/main.js?v=20261120" defer></script>
-<script src="js/charts.js?v=20261120" defer></script>
-<script src="js/week.js?v=20261120" defer></script>
+<script src="js/main.js?v=20261214e" defer></script>
+<script src="js/charts.js?v=20261214e" defer></script>
+<script src="js/week.js?v=20261214e" defer></script>
 </head>
 <body>
 
-<!-- 左侧章节导航 -->
-<nav id="chapnav" aria-label="章节">
-  <a href="#s0" data-sec="s0">引子</a>
-  <a href="#s1" data-sec="s1">誓言下的错位</a>
-  <a href="#s2" data-sec="s2">我是跨界人，还是局外人？</a>
-  <a href="#s3" data-sec="s3">周末复周末</a>
-  <a href="#s4" data-sec="s4">空教室也会迎来清晨</a>
-</nav>
-
-<!-- 右侧人物栏 -->
-<aside id="cast" aria-label="人物">
-  <p class="cast-hint">▶文章中提到该人物时，对应头像会亮起。也可以随时点击或悬浮查看人物介绍▶</p>
-  <ul>
-    <li data-p="linhe" tabindex="0">
-      <img src="assets/art/avatar-linhe.svg" alt="林禾" width="200" height="200" decoding="async">
-      <div class="card"><b>林禾</b>中国传媒大学新闻学2023级本科生。主修课表里，以数据、计算命名的课程只有2门。大三下学期开始自学Python和SQL，准备秋招投互联网内容岗。</div>
-    </li>
-    <li data-p="zhouyu" tabindex="0">
-      <img src="assets/art/avatar-zhouyu.svg" alt="周屿" width="200" height="200" decoding="async">
-      <div class="card"><b>周屿</b>中国传媒大学会计学2024级本科生。会计学在学校2025年本科专业设置公示中被列为拟撤销；大二这年，他报名新闻学辅修，周三、周五晚上和周末去上课。</div>
-    </li>
-    <li data-p="sutang" tabindex="0">
-      <img src="assets/art/avatar-sutang.svg" alt="苏棠" width="200" height="200" decoding="async">
-      <div class="card"><b>苏棠</b>北京大学新闻与传播学院本科生，入选2025年“国际传播与国际金融”项目：9月到次年4月在深圳，4月到6月在英国。</div>
-    </li>
-  </ul>
-</aside>
+<!-- 顶部导航栏 -->
+<header id="topbar">
+  <a class="brand" href="#s0">第二张课表之<b>困</b></a>
+  <nav id="chapnav" aria-label="章节">
+    <a href="#s0" data-sec="s0"><i>00</i>引子</a>
+    <a href="#s1" data-sec="s1"><i>01</i>誓言下的错位</a>
+    <a href="#s2" data-sec="s2"><i>02</i>跨界人，还是局外人</a>
+    <a href="#s3" data-sec="s3"><i>03</i>困在一周里</a>
+    <a href="#s4" data-sec="s4"><i>04</i>空教室的清晨</a>
+  </nav>
+  <div class="bar-tools"><a href="#method">数据与方法</a></div>
+  <span id="readbar" aria-hidden="true"></span>
+</header>
 
 <main>
 <!-- ============================================================ 引子 -->
-<section id="s0" class="sec dark">
+<section id="s0" class="sec">
 
   <div class="cover" data-progress>
     <div class="sticky">
-      <img class="cover-art" src="assets/art/cover.svg" alt="一张被晚课和周末课程填满的课表，一名学生站在课表后面" width="1600" height="1000" decoding="async" fetchpriority="high">
-      <h1 class="cover-title hand"><span>新传的第二张</span><span>课表之困</span></h1>
-      <p class="cover-sub">专业之外，我们还在做些什么？</p>
-      <p class="scroll-cue">向下滚动 ↓</p>
+      <div class="cover-text">
+        <h1 class="cover-title hand"><span>新传的</span><span>第二张课表</span><span>之<em>困</em></span></h1>
+        <p class="cover-sub">专业之外，我们还在做些什么？</p>
+        <p class="cover-meta">数据新闻 · 100条招聘启事 · 北大、人大、中传、民大公开文件 · 2026年12月</p>
+      </div>
+      <div class="kun-wrap" id="kun" role="img" aria-label="“困”字：外框是一张周课表，里面是一个张开手臂的人；晚间和周末的格子随滚动被第二张课表填满">
+        <div class="kun-caps"><span data-at=".55">困在时间</span><span data-at=".65">困在钱</span><span data-at=".75">困在资格</span><span data-at=".85">困在信息</span></div>
+      </div>
+      <p class="scroll-cue">向下滚动，看格子怎样被填满 ↓</p>
     </div>
   </div>
 
@@ -65,10 +56,10 @@
     <div class="sticky">
       <img class="phone" src="assets/art/phone.svg" alt="手机上的新闻推送：中传“砍掉”16个本科专业" width="520" height="900" decoding="async">
       <div class="phone-lines">
-        <p data-at="0.08">2025年招生季，</p>
-        <p data-at="0.22">中国传媒大学新闻学2023级的<b class="who" data-p="linhe">林禾</b>（化名）</p>
-        <p data-at="0.36">刷到一条推送：中传计划“砍掉”16个本科专业</p>
-        <p data-at="0.52">她做的第一件事，是去看哪些专业位列其中。</p>
+        <p data-at="0.08">2025年5月，</p>
+        <p data-at="0.22">中国传媒大学发布消息：</p>
+        <p data-at="0.36">全校16个本科专业关停并转。</p>
+        <p data-at="0.52">名单上，没有一个新闻传播类专业。</p>
       </div>
     </div>
   </div>
@@ -76,295 +67,263 @@
   <div class="content">
     <figure class="art-wide"><img src="assets/art/clippings.svg" alt="关于专业调整的通知与公示剪报" width="1100" height="760" decoding="async"></figure>
 
-    <p>“新闻学不可能被砍的。”<b class="who" data-p="linhe">林禾</b>笃定。但是看到摄影、动画技术、动漫等艺术类专业被砍，<b class="who" data-p="linhe">林禾</b>嗅到了不一样的信号：“新传类专业确实没有很大的变化，但是细分的小方向应该都会有调整，学院应该会新出一版培养方案。但估计都和我们这些‘老家伙’没关系了。”</p>
-    <p>专业调整的信号其实来得更早。早在5月，中传发布本科“四个一批”专业建设推进会的消息：<mark>全校共16个专业实施关停并转，全部在建专业进入升级改造序列</mark>；关停并转针对的，是“社会需求不足、与行业发展脱节的专业方向”。那篇通稿里还有一句话：学校要“主动应对AI带来的‘灭顶’挑战”。<a class="src" href="https://m.thepaper.cn/newsDetail_forward_30799119">中传官方发布</a></p>
-    <p>媒体梳理出的名单里，确实没有一个新闻传播类专业。<a class="src" href="https://finance.sina.com.cn/jjxw/2026-03-11/doc-inhqrfck5579652.shtml">中国蓝观察</a> 可<b class="who" data-p="linhe">林禾</b>能预见专业的现实境况：没被砍，不等于不会被改写。</p>
+    <p>中传那次专业建设推进会的通稿写着：<mark>全校16个专业关停并转，全部在建专业进入升级改造序列</mark>；关停并转针对的，是“社会需求不足、与行业发展脱节的专业方向”，学校要“主动应对AI带来的‘灭顶’挑战”。<a class="src" href="https://m.thepaper.cn/newsDetail_forward_30799119">中传官方发布</a> 媒体梳理的名单里，没有一个新闻传播类专业。<a class="src" href="https://finance.sina.com.cn/jjxw/2026-03-11/doc-inhqrfck5579652.shtml">中国蓝观察</a></p>
 
     <figure class="chart" id="fig-cut16">
       <figcaption><b>中传16个专业关停并转，新传类不在其中</b><span>媒体梳理的16个涉改专业及处理方式，与2024年度新增的4个专业</span></figcaption>
       <div class="viz" id="c-cut16"></div>
-      <p class="note">注：名单与分组依据中国蓝观察报道整理。</p>
       <p class="source">数据来源：中国蓝观察（新浪财经转载，2026-03-11）；教育部2024年度本科专业备案名单</p>
     </figure>
 
-    <p>这不是一所学校的事。教育部2025年4月公布2024年度本科专业备案和审批结果，高教司负责人的说法是：<mark>“撤销、停招专业点数大幅超过增设专业点数”。</mark><a class="src" href="http://www.moe.gov.cn/jyb_xwfb/s271/202504/t20250422_1188246.html">教育部答记者问</a></p>
+    <p>没被砍，不等于不会被改写。我们逐行解析了教育部2019—2024年度本科专业备案和审批结果，整理出365条新闻传播学类（0503）专业点记录：<a class="src" href="http://www.moe.gov.cn/srcsite/A08/moe_1034/s4930/202304/t20230419_1056224.html">教育部备案结果</a></p>
 
-    <figure class="chart" id="fig-moe">
-      <figcaption><b>停招和撤销，加起来是新增的两倍</b><span>全国普通高校本科专业点调整（点击或悬浮查看详细信息▶）</span></figcaption>
-      <div class="viz" id="c-moe"></div>
-      <p class="source">数据来源：教育部《2024年度普通高等学校本科专业备案和审批结果》及答记者问</p>
-    </figure>
-
-    <p>那新闻传播类自己呢？我们逐行解析了教育部2019—2024年度的备案和审批结果附件，把其中365条新传类（专业代码0503）专业点逐条整理出来。<a class="src" href="http://www.moe.gov.cn/srcsite/A08/moe_1034/s4930/202304/t20230419_1056224.html">教育部2022年度结果</a></p>
+    <div class="stats" id="stats-0503">
+      <div class="stat"><b class="hot">92</b><span>2019—2022年撤销的新传类专业点，其中广告学40个</span></div>
+      <div class="stat"><b>170</b><span>2019—2024年新增的网络与新媒体专业点，只撤销2个</span></div>
+      <div class="stat"><b>23</b><span>同期传统五专业新增的四年制专业点，不及撤销的三成</span></div>
+    </div>
 
     <figure class="chart" id="fig-0503">
-      <figcaption><b>新传类不是在缩，而是在换</b><span>新闻传播学类（0503）本科专业点逐年新增与撤销（点击或悬浮查看详细信息▶）</span></figcaption>
+      <figcaption><b>新传类不是在缩，而是在换</b><span>新闻传播学类本科专业点逐年新增（上）与撤销（下）· 悬停查看明细</span></figcaption>
       <div class="viz" id="c-0503"></div>
-      <p class="note">注：传统五专业指新闻学、广播电视学、广告学、传播学、编辑出版学；其他新兴专业含国际新闻与传播、数字出版、时尚传播、会展。新增含二年制第二学士学位点。2023、2024年度附件不再列逐校撤销名单，2025年度未公布备案和审批结果。</p>
-      <p class="source">数据来源：教育部2019—2024年度普通高等学校本科专业备案和审批结果附件，逐行统计；2019年附件为扫描件，经OCR后逐行对照原图核对</p>
+      <p class="note">传统五专业：新闻学、广播电视学、广告学、传播学、编辑出版学。新增含二年制第二学士学位点。2023、2024年度附件不再列逐校撤销名单。</p>
+      <p class="source">数据来源：教育部2019—2024年度普通高等学校本科专业备案和审批结果附件，逐行统计</p>
     </figure>
 
-    <p><mark>2019—2022年，五个传统专业新增23个（四年制）、撤销88个；网络与新媒体2019—2024年新增170个，只撤销2个，占新传类全部新增的六成多。</mark>撤得最多的是广告学：四年里撤销40个。北京也有4个传统专业点被撤销，包括中国人民大学的编辑出版学（2020年度）。</p>
-    <p>北京的变化写在学校自己的公开文件里。清华大学《2023—2024学年度专业设置、当年新增专业、停招专业名单》写明：新闻学“仅面向在校生设置辅修学位”，广告学“不招生”。<a class="src" href="https://www.tsinghua.edu.cn/info/1098/108143.htm">清华信息公开</a> 学生的流向也在改变：据阳光高考平台统计，网络与新媒体的全国毕业生规模已达2.8万—3.0万人，超过新闻学的2.6万—2.8万人；开设该专业的院校415所，比新闻学多出91所。<a class="src" href="https://gaokao.chsi.com.cn/zyk/zybk/detail/437287088">阳光高考·网络与新媒体</a><a class="src" href="https://gaokao.chsi.com.cn/zyk/zybk/detail/73383599">阳光高考·新闻学</a></p>
-    <p>2022年度，是教育部最后一次附上逐校撤销名单。此后全国撤销数依然在高位，2024年度另有停招2220个，却只剩总数；到2025年度，连分项总数也没有公布。<a class="src" href="http://www.moe.gov.cn/srcsite/A08/moe_1034/s3882/202604/t20260427_1434931.html">教育部2025年度通知</a> 教育部只说，“十四五”期间全国新增本科专业布点1.02万个，撤销或停招1.22万个，“今年全国高校专业调整比例首次突破10%”。<a class="src" href="http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202604/t20260428_1435016.html">教育部新闻稿</a></p>
-
-    <p>细分的专业方向会变，培养方案会改，但从目前实际的课程培养来看，<b class="who" data-p="linhe">林禾</b>不可能靠着既有的“课表”追上这个变化。她需要一张主修之外的“第二张课表”。</p>
-    <p>可第二张课表该补什么、从哪里补、要花多少？像她这样的学生，又在怎样审视自己的专业？</p>
+    <p>专业的名字在换，培养方案在改，可新方案是写给下一届的。已经入学的新传学生要追上这个变化，只能在主修之外，自己补一张“第二张课表”。</p>
+    <p class="lead">补什么？从哪里补？要花多少？补完了，有人认吗？</p>
   </div>
 </section>
 
 <!-- ============================================================ 第一章 -->
-<section id="s1" class="sec dark">
+<section id="s1" class="sec">
   <div class="chapter-cover">
     <img src="assets/art/ch1.svg" alt="" width="1600" height="1000" decoding="async">
-    <h2 class="hand ch-title ch1-title">誓言下的<br><span>错位</span></h2>
+    <span class="ch-no">CHAPTER 01</span>
+    <h2 class="hand ch-title ch1-title">誓言下的错位<small>学校教的一张课表，招聘方要的另一张清单</small></h2>
   </div>
 
   <div class="content">
-    <p>进入新闻学院的第一年，<b class="who" data-p="linhe">林禾</b>在开学典礼上听过那句话：</p>
+    <p>新闻学院里常被引用的，是这句话：</p>
     <blockquote class="oath">铁肩担道义，妙手著文章。</blockquote>
-    <p>培养方案许诺的，是“具有深厚人文素养、敏锐新闻判断与全媒体生产能力的复合型人才”。采访、写作、编辑、新闻史论，这是她的第一张课表。</p>
-    <p>出了校门，招聘方递来的却是另一张清单。</p>
-    <p>我们逐条编码了<mark>53条招聘启事</mark>：新华社、人民网、中国日报社等中央媒体15条，财新、澎湃、21世纪经济报道等市场化媒体18条，字节、腾讯、快手、百度等互联网大厂20条（内容岗、数据分析岗各10条），共涉及23家用人单位，发布时间从2024年12月到2026年11月。每条启事按13项技能逐一标注“是否被直接点名”。</p>
+    <p>采访、写作、编辑、新闻史论，这是新传学生的第一张课表。出了校门，招聘方递来的是另一张清单。</p>
+    <p>我们逐条编码了<mark id="jd-total">100条招聘启事</mark>，覆盖中央媒体、地方媒体与事业单位（含国企）、市场化媒体、私企与外企、互联网大厂五类雇主，每条按13项能力标注“是否被直接点名”。</p>
+    <div class="stats" id="stats-jd"></div>
+  </div>
 
-    <figure class="chart" id="fig-circles">
-      <figcaption><b>三类雇主，三张清单</b><span>圆内字号越大，该技能被越多岗位点名（点击或悬浮查看详细信息▶）</span></figcaption>
-      <div class="viz" id="c-circles"></div>
-      <p class="source">数据来源：53条招聘启事编码，见文末“数据与方法”</p>
+  <div class="wide">
+    <figure class="chart" id="fig-heat">
+      <figcaption><b>同样招“写内容的人”，五类雇主点名的本事不一样</b><span>每格数字＝点名该能力的岗位占该组岗位的比例，颜色越深比例越高 · 悬停查看岗位数</span></figcaption>
+      <div class="viz" id="c-heat"></div>
+      <p class="source">数据来源：招聘启事编码，见文末“数据与方法”。互联网岗位按内容岗、数据分析岗分列。</p>
     </figure>
+  </div>
 
-    <p>中央媒体的清单，几乎就是<b class="who" data-p="linhe">林禾</b>的第一张课表：写作、选题、采编、视频。互联网的清单换了一套语言：用户、指标、平台，还有AI。</p>
-    <p>为了不让数据岗“自带”的数据要求干扰判断，我们把互联网的内容岗单独拿出来看。这些岗位做的是内容策划、运营和创意写作，正是新传学生最常投递的方向。</p>
-
-    <figure class="chart" id="fig-skills">
-      <figcaption><b>同样是做内容，互联网点名的是另一套能力</b><span>提及该技能的岗位占比</span></figcaption>
-      <div class="toggle" role="group" aria-label="切换互联网岗位">
-        <button class="on" data-g="互联网·内容岗">互联网·内容岗</button><button data-g="互联网·数据岗">互联网·数据岗</button>
-      </div>
-      <div class="viz" id="c-skills"></div>
-      <p class="source">数据来源：53条招聘启事编码。中央媒体15条、市场化媒体18条、互联网内容岗10条、数据岗10条；比例＝提及该技能的岗位数／该组岗位数</p>
-    </figure>
-
-    <p><mark>互联网10条内容岗里，7条点名数据分析与指标，7条点名AI工具与大模型；“新闻采编与判断”一次也没有出现。</mark>腾讯的内容运营岗写着“具备SQL、Python等数据分析相关能力”，还要“能对AI的输出进行高质量判断”；小红书的创意写作岗要求“熟练使用AIGC工具辅助内容创作……而非直接依赖生成结果”。<a class="src" href="https://join.qq.com/post_detail.html?postid=1283126452350690304">腾讯</a><a class="src" href="https://job.xiaohongshu.com/campus/position/22156">小红书</a></p>
-    <p>这不只是53条样本里的现象。猎聘大数据研究院统计，2025年上半年明确要求掌握AI工具的职位数量同比增长149.41%；在要求AI工具的前20个职类里，新媒体运营、视频编辑等内容及运营类岗位占了4个。<a class="src" href="https://news.sina.cn/sx/2025-07-18/detail-inffwuem9130427.d.html?vt=4">猎聘报告（新浪转载）</a></p>
-    <p>反过来，“新闻采编与判断”在中央媒体15条里出现11次，在市场化媒体18条里出现11次。两张清单并不互相取代，它们只是越来越不重叠。</p>
-    <p>清单之外，还有一道门槛写在“专业要求”一栏。</p>
+  <div class="content">
+    <p><mark>“新闻采编与判断”只出现在媒体和体制内单位的启事里；私企外企和互联网的启事一条都没有，它们点名最多的是数据分析和用户。</mark>私企与外企22条启事里，77%点名数据分析，AI工具则主要集中在互联网岗位。腾讯的内容运营岗写着“具备SQL、Python等数据分析相关能力”，还要“能对AI的输出进行高质量判断”。<a class="src" href="https://join.qq.com/post_detail.html?postid=1283126452350690304">腾讯</a> 猎聘统计，2025年上半年要求掌握AI工具的职位同比增长149.41%。<a class="src" href="https://news.sina.cn/sx/2025-07-18/detail-inffwuem9130427.d.html?vt=4">猎聘报告</a> 据解放日报报道，智联招聘的一项调查显示，除专业技能外，76.5%的雇主最看重“数据分析和可视化能力”。<a class="src" href="https://www.shobserver.com/wx/detail.do?id=1087353">上观新闻</a></p>
+    <p>两张清单并不互相取代，只是越来越不重叠。清单之外，还有一道门槛写在“专业要求”一栏。</p>
 
     <figure class="chart" id="fig-majors">
-      <figcaption><b>中央媒体按专业把关，互联网很少点名新传</b><span>招聘启事中的专业表述</span></figcaption>
+      <figcaption><b>越靠近体制，越按专业把关</b><span>招聘启事中的专业表述 · 每一行是一类雇主</span></figcaption>
       <div class="viz" id="c-majors"></div>
-      <p class="source">数据来源：53条招聘启事编码。“限定”指只接受所列专业；“优先”指所列专业优先；“点名新传”指专业要求中出现新闻传播学类专业</p>
+      <p class="source">数据来源：招聘启事编码。“限定”指只接受所列专业；“优先”指所列专业优先；“点名新传”指专业要求中出现新闻传播学类专业。</p>
     </figure>
 
-    <p><mark>中央媒体15条启事全部限定专业，其中13条点名新闻传播类；互联网20条里，只有3条提到新传专业，却有8条点名理工、数学、统计或计算机。</mark>21世纪经济报道的2027届校招记者岗写着“经济、管理、理工科等相关专业优先”，没有提新闻专业。<a class="src" href="https://app.21jingji.com/recruitment/#/campus/70">21世纪经济报道</a></p>
-    <p>一头，新传专业是入场券；另一头，它只是简历上的一行字。<b class="who" data-p="linhe">林禾</b>想走的是专业之外的那一条。</p>
-    <p>对一个新传学生来说，想补上另一张清单，有几条制度化的路可走：</p>
-
-    <figure class="chart art" id="fig-route">
-      <figcaption><b>离开原专业，有多远的路要走？</b></figcaption>
-      <img src="assets/art/route.svg" alt="从新传本科生出发的四条路径：荣誉课程包15学分；辅修25到40学分；联合培养4模块×9周；跨专业考研更换最高学历" width="1000" height="560" decoding="async">
-      <p class="source">资料来源：人大全校荣誉课程包（2025）；中传新闻学辅修简章（2025）；北大国际传播与国际金融项目简章（2025）</p>
-    </figure>
-
-    <p>每一条路，都有人从另一边走过来。</p>
-    <p>同一所学校里，会计学2024级的<b class="who" data-p="zhouyu">周屿</b>（化名），看到的是同一份名单的另一面：会计学在中传2025年本科专业设置公示中被列为拟撤销，<a class="src" href="http://sc.people.com.cn/n2/2026/0311/c345167-41520639.html">人民网</a> 已经入学的人可以继续修读，但这个专业不会再有新鲜血液进入，他可能是这个专业下最后的一批本科生。大二这年，他决定报名中传面向本校非新传类学生开放的新闻学辅修。</p>
+    <p>一头，新传专业是入场券；另一头，它只是简历上的一行字。想往后一头走的新传学生，就得在专业之外再补一张课表。</p>
   </div>
 </section>
 
 <!-- ============================================================ 第二章 -->
-<section id="s2" class="sec dark">
+<section id="s2" class="sec">
   <div class="chapter-cover">
     <img src="assets/art/ch2.svg" alt="" width="1600" height="1000" decoding="async">
-    <h2 class="hand ch-title ch2-title">我是跨界人，<br>还是局外人？</h2>
+    <span class="ch-no">CHAPTER 02</span>
+    <h2 class="hand ch-title ch2-title">我是跨界人，<br>还是局外人？<small>几条离开原专业的路，各要付出多少</small></h2>
   </div>
 
   <div class="content">
-    <p>在<b class="who" data-p="zhouyu">周屿</b>的辅修毕业证明上，学位会被“注明”为辅修。中传简章写得清楚：修满40学分可获辅修学位，修满25学分可获专业证书。<a class="src" href="https://jwc.cuc.edu.cn/_upload/article/files/a2/61/24a43fbe4205b88bba7295844445/54f7d5f7-2be3-436a-89fb-38efc9aa90de.pdf">中传新闻学辅修简章</a></p>
-    <p>“跨界”一词里的“界”，既可以是跨过去的边界，也可以是挡在外面的门槛。高校说修读者是“复合型跨学科人才”；到了资格审查，用人单位看的却是另一样东西。</p>
-    <p>人民日报社2025年招聘公告写明：<mark>“岗位要求的专业条件均为报名应聘人员获得的最高学历所对应专业。”</mark><a class="src" href="https://paper.people.com.cn/rmrb/pc/attachement/202412/11/5e16aa57-c8f7-4bf6-81dd-55524cb43042.pdf">人民日报社招聘公告</a> 在这样的条款面前，本科辅修只是一行附注；只有跨考硕士，才换得掉“最高学历”的专业名称。</p>
-    <p>这一行附注也有价钱。</p>
+    <p>对一个新传本科生来说，补上另一张清单，有几条制度化的路。在人大，辅修改成了“先修后认”，不设名额；学校的招生介绍说，每年有20%以上的毕业生拿到辅修认证。<a class="src" href="http://www.news.cn/edu/20250612/6370d61b296c4ece92aed50656b29191/c.html">新华网·人大人才培养介绍</a> 我们把每条路的公开条件折算成同一把尺子：</p>
+  </div>
 
-    <figure class="chart" id="fig-cost">
-      <figcaption><b>第二张课表的账单</b><span>三条路径的公开收费与时间条件（点击或悬浮查看详细信息▶）</span></figcaption>
-      <div class="viz" id="c-cost"></div>
-      <p class="source">数据来源：中传2025年辅修招生简章；北大FLIC 2025、国际传播与国际金融2025简章</p>
+  <div class="wide">
+    <figure class="chart" id="fig-paths">
+      <figcaption><b>离开原专业，有多远的路要走？</b><span>对一个新传本科生来说，几条制度化的路各要多少学分、课时、学费与时间；最后一列是换来的凭证在资格审查中的地位</span></figcaption>
+      <div class="viz" id="c-paths"></div>
+      <p class="note">课时按“每学分16学时”折算（中传辅修课程表：2学分＝32学时）。费用只计公开学费，不含生活与交通；人大辅修学分为申请认证的最低门槛。</p>
+      <p class="source" id="paths-src">资料来源：见“数据与方法”</p>
+    </figure>
+  </div>
+
+  <div class="content">
+    <p><mark>同一门经济学辅修，北大本校生的学费是6300元，人大、中传、民大的学生跨校来读要63000元，相差十倍。</mark><a class="src" href="https://nsd.pku.edu.cn/jxxm/bks/zsxx/jjxfhxrcpyxmzs/536916.htm">北大国发院校外辅修简章</a><a class="src" href="https://nsd.pku.edu.cn/jxxm/bks/zsxx/sxwxnzs/089cd979ad2f4227a2944595bb10832e.htm">本校双学位通知</a> 校内能选的也不多：中传2026年向全校开放的辅修只有3个，新传学生能报的外专业辅修只剩行政管理1个，计划30人，最后录取7人。<a class="src" href="https://jwc.cuc.edu.cn/2025/0401/c6471a268919/page.htm">中传2026年辅修招生</a></p>
+    <p>“跨界”的“界”，可以是跨过去的边界，也可以是挡在外面的门槛。高校称修读者为“复合型跨学科人才”；到了资格审查，用人单位看的是另一样东西。</p>
+
+    <figure class="chart" id="fig-recog">
+      <figcaption><b>补上的凭证，资格审查认不认？</b><span>四种凭证 × 四类招聘关口 · 悬停查看条款原文</span></figcaption>
+      <div class="viz" id="c-recog"></div>
+      <p class="note">例外：广西允许学信网可查的辅修专业报考；国考外交部“复合型专业”职位接受“辅修双学位”。“看经历”指公告未明确，按“学习经历”或优先条件酌情考虑。</p>
+      <p class="source">资料来源：各地2026—2027年度公务员招录公告与指南、北京市考职位表（本文统计）、人民日报社、中国日报社、新华社招聘公告</p>
     </figure>
 
-    <p>中传辅修按学分收费，<mark>每学分130元：拿辅修学位至少40学分、5200元，拿证书至少25学分、3250元</mark>；上课时间在周三晚、周五晚和周末，计划招收150人。<b class="who" data-p="zhouyu">周屿</b>算过，这相当于把一年半的周末，换成一个“注明辅修”的学位。</p>
-    <p>16学分的辅修必修课里，他最想上的是数据新闻。真正以“数据”“数字”命名的，只有两门。</p>
-
-    <figure class="chart" id="fig-minor">
-      <figcaption><b>16学分必修，“数据”占据了哪一角？</b><span>中国传媒大学新闻学辅修 · 2025年必修课程（面积按学分分配，点击或悬浮查看课程）</span></figcaption>
-      <div class="viz" id="c-minor"></div>
-      <p class="source">数据来源：中传2025年辅修招生简章及教学计划（课程表第4页）</p>
-    </figure>
-
-    <p>跨进来的人，补的是新传的采写编；新传自己，也有人往外走。</p>
-    <p>北京大学新闻与传播学院的<b class="who" data-p="sutang">苏棠</b>，2025年入选学院的“国际传播与国际金融”项目。项目“不另收学费”，但要在9月到次年4月去深圳、4月到6月去英国学习，住宿、生活、交通与保险费用由学生自理，也不能中途退出或修读双学位。<a class="src" href="https://sjc.pku.edu.cn/info/1038/13540.htm">金融2025简章</a></p>
-    <p>门开着，走进去的人却不多。</p>
+    <p><mark>人民日报社、中国日报社写明：专业条件按“最高学历所对应专业”认定。</mark><a class="src" href="http://edu.people.com.cn/n1/2025/1208/c1006-40619641.html">人民日报社招聘公告</a> 在这样的条款面前，本科辅修只是一行附注；只有跨专业读研，才换得掉那一栏。</p>
+    <p>门也不是谁都能进。北京大学新闻与传播学院的“国际传播与国际金融”项目不另收学费，但入选者要在深圳和英国学满一个学年，食宿、交通、保险自理，英国校区宿舍每周170—320英镑；入选后不能中途退出，也不能同时修双学位。<a class="src" href="https://www.pku.org.uk/Students/Accommodation.htm">北大汇丰英国校区住宿</a><a class="src" href="https://sjc.pku.edu.cn/info/1038/13540.htm">金融2025简章</a></p>
 
     <figure class="chart" id="fig-seats">
-      <figcaption><b>两扇门打开了，名额却没有填满</b><span>北大两项跨界项目 · 每个小人代表一个计划名额，亮起的为公示录取或拟录取</span></figcaption>
+      <figcaption><b>两扇门打开了，名额却没有填满</b><span>北大两项跨界项目 · 每个小人代表一个计划名额，实心为公示录取或拟录取</span></figcaption>
       <div class="viz" id="c-seats"></div>
       <p class="source">数据来源：北大外国语学院FLIC 2024、2025录取公示；新闻与传播学院国际金融项目2025拟录取公示</p>
     </figure>
 
-    <p><mark>三次公示，人数都低于计划：FLIC两年各计划20人，公示6人、8人；国际金融计划约15人，拟录取5人。</mark>门槛写在简章里：报名成绩须居前50%，不可修双学位，要异地学习。<a class="src" href="https://sfl.pku.edu.cn/tzgg/27wyx167502.htm">FLIC2025简章</a></p>
-    <p>能接住周末、学费与异地生活费的，往往是绩点靠前、家里能托举的学生。<b class="who" data-p="sutang">苏棠</b>是其中之一，她也知道，自己是被筛出来的少数。</p>
+    <p>三次公示，人数都低于计划。门槛写在简章里：FLIC报名时须本专业排名前50%，不能修双学位；国际金融要异地一整年。成绩、名额、一年的异地开销，每一条都在筛人。至于报名人数和没招满的原因，公开文件里没有写。</p>
+    <p>反方向也有人走进来。中传面向非新传学生的新闻学辅修，16学分必修里，以“数据”“数字”命名的只有两门：</p>
+
+    <figure class="chart" id="fig-minor">
+      <figcaption><b>16学分必修，“数据”只占一角</b><span>中国传媒大学新闻学辅修 · 2025年必修课程（面积按学分）</span></figcaption>
+      <div class="viz" id="c-minor"></div>
+      <p class="source">数据来源：中传2025年辅修招生简章及教学计划（课程表第4页）</p>
+    </figure>
   </div>
 </section>
 
 <!-- ============================================================ 第三章 -->
-<section id="s3" class="sec dark">
+<section id="s3" class="sec">
   <div class="chapter-cover">
     <img src="assets/art/ch3.svg" alt="" width="1600" height="1000" decoding="async">
-    <h2 class="hand ch-title ch3-title">周末复周末</h2>
+    <span class="ch-no">CHAPTER 03</span>
+    <h2 class="hand ch-title ch3-title">困在一周里<small>周末复周末，第二张课表塞进了哪里</small></h2>
   </div>
 
   <div class="content">
-    <p>第二张课表没有固定的教室，也没有固定的时间。它塞进晚上、周末和通勤路上。</p>
-    <p>招聘方对实习生的要求写得很具体：21世纪经济报道的视频运营实习生，“一周至少能出勤3天，持续实习3个月及以上”；DT财经的实习生，“每周可到岗3天及以上”。<a class="src" href="https://mp.weixin.qq.com/s/sC7SNxZZDXQao1gskIhcYQ">21世纪经济报道</a> 中传辅修的课，排在周三晚、周五晚和周末。把这些时间填进一周，三个人的日程是这样的：</p>
+    <p>第二张课表没有固定的教室，也没有固定的时间。招聘启事要实习生“一周至少能出勤3天，持续实习3个月及以上”；<a class="src" href="https://mp.weixin.qq.com/s/sC7SNxZZDXQao1gskIhcYQ">21世纪经济报道</a> 辅修排在晚上和周末。把简章和启事写明的时间要求摊进同一个星期：</p>
   </div>
 
-  <div id="week">
-    <p class="week-hint">（点击按钮切换人物，拖动滑杆查看一周中不同时段）</p>
-    <h3 class="week-title">这是第二张课表再普通不过的一周</h3>
-    <div class="week-time"><span id="wk-day">周一</span><span id="wk-clock">08:00</span></div>
-    <div class="toggle week-tabs" role="group" aria-label="切换人物">
-      <button class="on" data-who="linhe">林禾 · 实习周</button><button data-who="zhouyu">周屿 · 辅修周</button><button data-who="sutang">苏棠 · 异地周</button>
+  <div class="wide" id="week">
+    <div class="week-head">
+      <h3>三条路，同一个星期</h3>
+      <p>每一列是一天，每一格是一个时段 · 只标出公开文件写明的占用 · 悬停或点按格子查看原文</p>
     </div>
-    <input id="wk-range" type="range" min="0" max="167" value="8" aria-label="一周中的时刻">
-    <div class="week-body">
-      <div class="week-map">
-        <img src="assets/art/weekmap.svg" alt="六个场所：主修教室、辅修晚课、图书馆、宿舍、实习单位、地铁与高铁" width="900" height="600" decoding="async">
-        <span class="room" data-room="classroom" style="left:13%;top:41%">主修课堂</span>
-        <span class="room" data-room="minor" style="left:45%;top:41%">辅修晚课</span>
-        <span class="room" data-room="library" style="left:77%;top:41%">图书馆</span>
-        <span class="room" data-room="dorm" style="left:13%;top:89%">宿舍</span>
-        <span class="room" data-room="office" style="left:45%;top:89%">实习单位</span>
-        <span class="room" data-room="transit" style="left:77%;top:89%">地铁 / 高铁</span>
-      </div>
-      <div class="week-note">
-        <img src="assets/art/notebook.svg" alt="" width="360" height="520" decoding="async">
-        <div class="note-text">
-          <p class="nt-place" id="wk-place"></p>
-          <p class="nt-act" id="wk-act"></p>
-          <p class="nt-basis" id="wk-basis"></p>
-          <div class="nt-sum"><span>本周第二张课表</span><b id="wk-sum">0</b><span>小时</span></div>
-          <div class="nt-bars" id="wk-bars"></div>
-        </div>
-      </div>
-    </div>
-    <p class="week-foot">日程依据：中传新闻学辅修简章（上课时段）、招聘启事（实习到岗天数）、北大国际传播与国际金融项目简章（异地学习安排）。</p>
+    <div class="chart-legend week-legend" id="wk-legend"></div>
+    <div class="weeks" id="weeks"></div>
+    <p class="week-foot">三张周表依据学校简章与招聘启事原文绘制，不代表某一位学生的实际日程；主修课时段因人而异，未标出。</p>
   </div>
 
   <div class="content">
-    <p>主修的课一节没少，第二张课表只能往缝隙里塞。<b class="who" data-p="linhe">林禾</b>的晚上属于网课，周末属于作品集；<b class="who" data-p="zhouyu">周屿</b>的周三和周五没有晚饭时间；<b class="who" data-p="sutang">苏棠</b>的周末，常常是在深圳给北京的论文小组开线上会。</p>
+    <p>主修的课一节没少，第二张课表只能往缝里塞。把散在各处的规定放在一起，“困”落在四个地方：</p>
+
+    <div class="kun-box" id="kunbox"></div>
+
+    <p>困住之后，补得值不值？我们找不到专门针对新传学生的全国数据，能找到的是几项大学生跨专业学习调查：</p>
+
+    <div class="stats">
+      <div class="stat"><b class="hot">65.20<small>%</small></b><span>微专业参与者里，为“补短板”而来的比例（中青校媒，2026）</span></div>
+      <div class="stat"><b>35.84<small>%</small></b><span>没参与的学生里，因为“时间冲突”的比例</span></div>
+      <div class="stat"><b>42.47<small>%</small></b><span>修过双学位的学生认为“学到的有限，但有助于履历”（中国高校传媒联盟，2019）</span></div>
+    </div>
+
+    <figure class="chart bleed" id="fig-survey">
+      <figcaption><b>为什么补，为什么没补，补完怎么样</b><span>几项公开调查的结果 · 多选题比例相加可超过100% · 各调查样本与口径不同，不作相互比较</span></figcaption>
+      <div class="viz" id="c-survey"></div>
+      <p class="source">资料来源：中国青年报·中青校媒微专业调查（2026，有效问卷1221份）；中国高校传媒联盟双学位调查（2019，覆盖77所高校），刊于中国青年报。</p>
+    </figure>
+
+    <p>学校在补，学生也在自己补。光明日报联合调研组2026年调查了400余所高校的1953名本科生：<mark>99.18%的受访学生在用AI，但不到三成说学校提供了系统的AI课程</mark>，“这种‘高需求、低供给’的反差，学生只能自己摸索”。<a class="src" href="https://epaper.gmw.cn/gmrb/html/content/202607/30/content_20753.html">光明日报</a></p>
+
     <p>累的不只是时间。夜里躺下以后，手机上还亮着那些招聘启事。</p>
   </div>
 
   <div class="insomnia" data-progress>
     <div class="sticky">
       <img class="sil" src="assets/art/silhouettes.svg" alt="三个人在深夜看手机的剪影" width="1400" height="800" decoding="async">
-      <div class="bubbles">
-        <!-- 由 charts.js 根据 jd_quotes 填充，每条都可点开原文 -->
-      </div>
+      <div class="bubbles"></div>
       <p class="insomnia-cap">睡前刷到的招聘要求（均为招聘启事原文）</p>
     </div>
   </div>
 
   <div class="content">
-    <p>这些句子没有一句是写给新传学生的，也没有一句把他们挡在外面。它们只是安静地列出一张更长的清单，等着有人自己补齐。</p>
-    <p>到了2026年秋天，三个人各自站在不同的楼梯口。</p>
+    <p>这些句子没有一句是写给新传学生的，也没有一句把他们挡在外面。它们只是列出一张更长的清单，等着有人自己补齐。</p>
+    <p>补完以后，三条路通向三扇不同的门。</p>
   </div>
 
   <div class="stairs" data-progress>
     <div class="sticky">
       <img class="stair-art" src="assets/art/staircase.svg" alt="一段楼梯分成三条，各自通向一扇门" width="1200" height="1000" decoding="async">
       <div class="stair-cards">
-        <article data-at="0.04" data-p="linhe">
-          <h4>林禾 · 往左</h4>
-          <p>秋招投向互联网内容与数据分析岗。她把方向课作业改成可展示的作品集，简历上技能介绍写的是SQL、Python，还在新增AI工具的使用。</p>
+        <article data-at="0.04">
+          <h4>辅修学位 · 往左</h4>
+          <p>修满学分，拿到的是主修学位证书上注明的一行“辅修”。广东、青海、浙江的公务员招录都写明辅修专业不能作为报考依据；北京市考231个职位写着“双学位考生限以主修学位报考”。</p>
         </article>
-        <article data-at="0.36" data-p="zhouyu">
-          <h4>周屿 · 往中间</h4>
-          <p>主修和辅修之外，他已无心计较1950元和被课程以及比赛填满的周末，如何发挥他主修专业的数据能力，在新传类专业中脱颖，是他更关注的重点。</p>
+        <article data-at="0.36">
+          <h4>项目证书 · 往中间</h4>
+          <p>北大的跨学科项目颁发项目证书，不是学位。新华社、总台认“学习经历中包含岗位所列的专业”，北京分社文字记者岗写着“同等条件下，具有复合学科背景优先”。</p>
         </article>
-        <article data-at="0.68" data-p="sutang">
-          <h4>苏棠 · 往右</h4>
-          <p>从英国回来以后，她把跨专业考研写进计划：毕竟在“最高学历所对应专业”的资格审查面前，硕士专业先于本科被看见。</p>
+        <article data-at="0.68">
+          <h4>跨专业读研 · 往右</h4>
+          <p>人民日报社、中国日报社按“最高学历所对应专业”认定资格。换掉这一栏，要再读两到三年：北大大数据专硕学费20万元，人大应用统计专硕每年2.5万元。</p>
         </article>
       </div>
     </div>
   </div>
 
   <div class="content">
-    <div class="quote-wall">
-      <blockquote data-p="linhe"><p>课表上的课，她都上完了；招聘启事上的那一张能力清单，只能自己补齐。</p><cite>—— 林禾（新闻学2023级）</cite></blockquote>
-      <blockquote data-p="zhouyu"><p>他的专业不会再有学弟学妹。他想多一个选项，哪怕只是证书上的一行字。</p><cite>—— 周屿（会计学2024级，新闻学辅修）</cite></blockquote>
-      <blockquote data-p="sutang"><p>项目不收学费，可多出来的机票费用、挤压的时间、额外承担的作业项目，每一样都要自己消化。</p><cite>—— 苏棠（北大新传，国际金融项目）</cite></blockquote>
-    </div>
+    <p>走过这些路的学生，在公开报道里这样说：</p>
+    <div class="quote-wall" id="student-quotes"></div>
   </div>
 </section>
 
-<!-- ============================================================ 第四章（清晨） -->
-<section id="s4" class="sec light">
-  <div class="chapter-cover dark">
+<!-- ============================================================ 第四章 -->
+<section id="s4" class="sec">
+  <div class="chapter-cover">
     <img src="assets/art/ch4.svg" alt="" width="1600" height="1000" decoding="async">
-    <h2 class="hand ch-title ch4-title">空教室也会迎来清晨</h2>
+    <span class="ch-no">CHAPTER 04</span>
+    <h2 class="hand ch-title ch4-title">空教室也会迎来清晨<small>第一张课表也在被改写</small></h2>
   </div>
 
   <div class="content">
-    <p>好的课表不会自己生长。在学生自己补课的同时，第一张课表也在被改写。</p>
-    <p>中传新闻学院官网列出了6个本科专业及方向的主要课程。我们按课程名称归类：名称含“数据”“计算”“Python”“网页抓取”“自然语言”“统计”“社会网络分析”的，计为数据、计算与AI类课程。<a class="src" href="https://xinwenxueyuan.cuc.edu.cn/7492/list.htm">中传新闻学院</a></p>
+    <p>在学生自己补课的同时，第一张课表也在改。中传新闻学院官网列出6个本科专业及方向的主要课程，我们把名称含“数据”“计算”“Python”“自然语言”“统计”等的计为数据、计算与AI类：<a class="src" href="https://xinwenxueyuan.cuc.edu.cn/7492/list.htm">中传新闻学院</a></p>
 
     <figure class="chart" id="fig-cuc6">
-      <figcaption><b>同一个学院，新方向多出了一整组技术课</b><span>中传新闻学院6个本科专业／方向主要课程中，数据、计算与AI类课程门数（点击或悬浮查看详细信息▶）</span></figcaption>
+      <figcaption><b>同一个学院，新方向多出了一整组技术课</b><span>中传新闻学院6个本科专业／方向主要课程中，数据、计算与AI类课程门数</span></figcaption>
       <div class="viz" id="c-cuc6"></div>
-      <p class="note">注：以“数字”命名的课程（如“数字新闻学原理”）单独计算，未计入数据、计算与AI类。</p>
+      <p class="note">以“数字”命名的课程（如“数字新闻学原理”）未计入。</p>
       <p class="source">数据来源：中国传媒大学新闻学院 · 本科专业介绍（2026-11-20核对）</p>
     </figure>
 
-    <p>新的培养方案是写给下一届的。每改一次，已经入学的人就得自己追上差距。</p>
-    <p>中传不是孤例。2020年到2025年，至少8所高校的新闻传播院系，把数据和AI写进了课表或项目：</p>
+    <p>中传不是孤例。2020年以来，至少8所高校的新闻传播院系把数据和AI写进了课表或项目：</p>
 
     <div class="cases" id="cases">
-      <article><span class="tag">北京</span><h4>中国传媒大学 · 2024</h4><p>传播学（智能与计算传播方向）：“调整招生方向名称、优化升级专业培养方案，加大人工智能相关课程设置”</p><a href="https://edu.cnr.cn/dj/20240614/t20240614_526745239.shtml">原文：央广网</a></article>
-      <article><span class="tag">北京</span><h4>北京师范大学 · 2025</h4><p>“学院建立了‘人工智能+传播学’的双学位项目，将于明年开始招生”</p><a href="https://edu.gmw.cn/2024-12/27/content_37764729.htm">原文：光明网</a></article>
+      <article><span class="tag">北京</span><h4>中国传媒大学 · 2024</h4><p>传播学（智能与计算传播方向）：“加大人工智能相关课程设置”</p><a href="https://edu.cnr.cn/dj/20240614/t20240614_526745239.shtml">原文：央广网</a></article>
+      <article><span class="tag">北京</span><h4>北京师范大学 · 2025</h4><p>“建立了‘人工智能+传播学’的双学位项目”</p><a href="https://edu.gmw.cn/2024-12/27/content_37764729.htm">原文：光明网</a></article>
       <article><span class="tag">北京</span><h4>中国人民大学 · 现行</h4><p>广告学核心专业课含“智能广告策划……广告创意与表现（含AI应用）”</p><a href="http://jcr.ruc.edu.cn/jxxm/bk/bk_zyjs/5db619c047fc4d3884efcd761375fb3a.htm">原文：人大新闻学院</a></article>
       <article><span class="tag">北京</span><h4>清华大学 · 2020</h4><p>新闻学本科培养方案列有“数据新闻 3学分”“媒介编程 3学分”</p><a href="https://www.tsinghua.edu.cn/jxjywj/bkzy2020_60.pdf">原文：清华培养方案</a></article>
-      <article><span class="tag">北京</span><h4>北京大学 · 2025</h4><p>计算概论C由信科、新传、体育教研部“三方联合打造”，面向新传学院体育特长生</p><a href="http://eecs.pku.edu.cn/info/1040/9293.htm">原文：北大信科</a></article>
-      <article><span class="tag">上海</span><h4>复旦大学 · 2024</h4><p>“新闻学院推出新闻学+人工智能、传播学+人工智能两个双学士学位项目”</p><a href="https://news.fudan.edu.cn/2025/0519/c5a145428/page.htm">原文：复旦新闻文化网</a></article>
-      <article><span class="tag">武汉</span><h4>武汉大学 · 2025</h4><p>国际传播、智能传播试验班要求掌握“高等数学、数据结构、数据库编程、大语言模型原理与应用等数智基础”</p><a href="https://journal.whu.edu.cn/202509013tw6">原文：武大新闻网</a></article>
+      <article><span class="tag">北京</span><h4>北京大学 · 2026</h4><p>新闻与传播学院与信息科学技术学院合办“人工智能与未来传播”跨学科项目，面向全校，每届30人</p><a href="https://sjc.pku.edu.cn/info/1038/14593.htm">原文：北大新传院</a></article>
+      <article><span class="tag">上海</span><h4>复旦大学 · 2024</h4><p>“推出新闻学+人工智能、传播学+人工智能两个双学士学位项目”</p><a href="https://news.fudan.edu.cn/2025/0519/c5a145428/page.htm">原文：复旦新闻文化网</a></article>
+      <article><span class="tag">武汉</span><h4>武汉大学 · 2025</h4><p>智能传播试验班要求掌握“数据结构、数据库编程、大语言模型原理与应用等数智基础”</p><a href="https://journal.whu.edu.cn/202509013tw6">原文：武大新闻网</a></article>
       <article><span class="tag">南京</span><h4>南京大学 · 2022</h4><p>本科必修课《人机传播》：“全国新闻传播学院中首个面向本科生开设的人机方向专业必修课程”</p><a href="https://jc.nju.edu.cn/info/1751/12421.htm">原文：南大新传院</a></article>
     </div>
 
-    <p>新增的形式有三种：在原专业下开新方向（中传、武大），与AI专业组成双学士（北师大、复旦），在现有方案里加课（人大、清华、北大、南大）。</p>
-    <p>制度也在给第二张课表开门。2023年到2025年，北京五所高校把跨学科入口写进了文件：清华的新闻学辅修学位，北师大的“传播学＋人工智能”双学位，北大的FLIC和国际金融联合培养，中传面向全校的新闻学辅修，人大面向全校开放的15学分荣誉课程包。<a class="src" href="https://news.ruc.edu.cn/703145355171270.html">人大</a><a class="src" href="https://www.tsinghua.edu.cn/info/1098/108143.htm">清华</a></p>
-    <p>全国层面的文件也已经写到课表上。2026年4月，教育部等五部门印发《“人工智能+教育”行动计划》，要求“优化传统学科专业人才培养方案，指导高校开设人工智能交叉融合课程，丰富跨学科、跨专业课程群”，并“鼓励开设相关微专业课程和微证书项目”。<a class="src" href="http://www.moe.gov.cn/srcsite/A16/s3342/202604/t20260410_1433240.html">教科信〔2026〕1号</a></p>
-    <p><mark>“第二张课表”正从学生的自我救济，慢慢写进学校的主干设计。</mark></p>
-    <p>摩擦仍有三重：课程更新慢于岗位对数据与AI的要求；跨专业项目额外产生的费用，仍使时间金钱有限的学生为难；而只要资格审查仍按最高学历所对应的专业把关，本科跨学科凭证就难以消解学历焦虑。</p>
+    <p>全国层面的文件也写到了课表上。2026年4月，教育部等五部门印发《“人工智能+教育”行动计划》，要求“丰富跨学科、跨专业课程群”，并“鼓励开设相关微专业课程和微证书项目”。<a class="src" href="http://www.moe.gov.cn/srcsite/A16/s3342/202604/t20260410_1433240.html">教科信〔2026〕1号</a></p>
+    <p><mark>“第二张课表”正从学生的自我救济，慢慢写进学校的主干设计。</mark>但摩擦还在：课程更新慢于岗位要求，跨专业的费用落在学生身上，资格审查仍按最高学历的专业把关。学校和用人单位怎么看？</p>
+
+    <div class="voices" id="voices"></div>
+
     <p>2026年11月，又一个清晨。</p>
-    <p><b class="who" data-p="linhe">林禾</b>在地铁上改最新的简历，“新闻学”三个字被她挪到了第二行；<b class="who" data-p="zhouyu">周屿</b>走进图书馆，抓紧开始手中新传的竞赛项目；<b class="who" data-p="sutang">苏棠</b>刚落地北京，行李箱里装着一学年的金融笔记，和一份还没写完的考研计划。</p>
-    <p>他们没有一个人放弃了新闻。他们只是发现，那句“铁肩担道义，妙手著文章”依然成立，只是今天的“妙手”，除了握笔，还要会读数据、会和机器对话、会在一张不属于自己的课表里，找到属于自己的位置。</p>
-    <p>课表从来不只是一张时间表。它写着一所大学相信什么样的未来，也写着一个年轻人愿意为那个未来付出多少个夜晚和周末。当第一张课表追不上时代的速度，第二张课表就成了一代人自己写下的注脚：关于不确定，也关于不服输。</p>
-    <p>好的课表不会自己到来。它需要学校把门开得更宽，把新课写给已经在路上的人，而不只是下一届；也需要招聘方相信，一张辅修证书、一份作品集，同样可以是一个人能力的证明。</p>
-    <p class="ending">专业的名字会改，课表会重写。<br>灯在晚课后熄灭，又在清晨被重新打开。<br>属于这一代人的长跑，现在才开始。</p>
+    <p>周末的辅修课堂、深圳的金融教室、写字楼里的实习工位，第二张课表还在被一格一格填上。</p>
+    <p>补课的人没有放弃新闻。只是今天的“妙手”，除了握笔，还要会读数据、会和机器对话，还要在一张不属于自己的课表里，找到自己的位置。</p>
+    <p>好的课表不会自己到来。它需要学校把新课写给已经在路上的人，而不只是下一届；也需要招聘方相信，一张辅修证书、一份作品集，同样可以证明一个人的能力。</p>
+    <p class="ending">专业的名字会改，课表会重写。<br>灯在晚课后熄灭，又在清晨被重新打开。</p>
   </div>
 
-  <div class="content backmatter">
+  <div class="content backmatter" id="method">
     <details class="method" open>
       <summary>数据与方法</summary>
       <div id="method-body">
-        <p><b>研究设计</b>　本作品采用多源数据交叉验证的混合研究设计：以招聘启事内容分析刻画“岗位要什么”，以教育部专业备案与审批结果逐行统计刻画“专业怎么变”，以高校培养方案与项目简章文本分析刻画“课表写了什么”，再以人物叙事呈现学生如何在三者之间做出选择。四类材料相互印证，正文每一个事实陈述均标注原始出处。</p>
-        <p><b>招聘启事内容分析</b>　按“中央媒体—市场化媒体—互联网平台”三类雇主分层抽样，共采集53条招聘启事，覆盖新华社、人民网、中国日报社、财新、澎湃、21世纪经济报道、字节跳动、腾讯、快手、百度、小红书等23家用人单位，发布时间为2024年12月至2026年11月，其中校招39条、社招初级8条、实习6条；互联网岗位进一步分为内容岗与数据分析岗各10条，以分离岗位性质对技能要求的影响。编码表包含13项技能类别，逐条判断任职要求与优先条件中是否直接点名，另对专业要求按“限定／优先／未提或不限”及是否点名新闻传播类、理工数统计算机类专业进行编码。全部原文逐条存档。</p>
-        <p><b>编码信度</b>　采用人工编码与关键词规则编码双轨独立进行，以Cohen’s κ检验一致性：AI工具与大模型κ=0.78，数据分析与指标κ=0.92，编程与数据工具κ=1.00，新闻采编与判断κ=0.73，均高于0.7的常用信度门槛；分歧条目逐条回到原文裁定。正文引用的8句招聘原文，均由脚本与原文逐字比对校验。</p>
-        <p><b>专业调整统计</b>　逐行解析教育部2019—2024年度《普通高等学校本科专业备案和审批结果》全部附件，提取新闻传播学类（0503）专业点365条，按年度、专业、学校、修业年限建档；各年度解析行数均与教育部公布的全国总数逐一核对一致，2019年度扫描件经OCR识别后逐行对照原图复核。全国层面数据取自教育部历年通知、答记者问与2026年新闻发布；毕业生规模与开设院校数取自教育部阳光高考平台（统计截至2025年12月31日）。</p>
-        <p><b>课程文本分析</b>　整理北大FLIC 2024（25门）与中传新闻学辅修2025（18门）课程目录共43门，逐门记录课程代码、学分、学时与开课学期；中传新闻学院6个本科专业／方向的主要课程取自学院官网。以课程名称为编码单位，名称含“数据”“计算”“Python”“网页抓取”“自然语言”“统计”“社会网络分析”者计为数据、计算与AI类课程。</p>
-        <!-- DEMO：以下人物说明为演示文案，正式使用前须完成访谈并核实 -->
-        <p><b>人物</b>　林禾、周屿、苏棠为我们初步访谈完成的人物，分别对应“新传学生向外补课”“外专业学生走进新传”“跨出新传赴异地联合培养”三类路径；访谈中涉及的专业调整、培养方案、项目简章、收费标准与招聘要求，均已与公开文件逐项核对并在正文标注出处。第三章“一周”日程依据受访者讲述，并对照辅修上课时段、实习到岗要求与项目异地学习安排整理。</p>
-        <p><b>事实核查</b>　正文引用的72处外部链接，于2026年11月20日逐一打开，对照原文核对数字与引文措辞，核查记录全部公开。</p>
-        <p class="downloads">下载底表：<a href="research/jd_all.csv">招聘原文（53条）</a> · <a href="research/jd_skill_matrix.csv">技能编码矩阵</a> · <a href="research/courses.csv">课程（43门）</a> · <a href="research/moe/moe_0503_rows.csv">教育部新传类专业点明细（365条）</a> · <a href="research/ext/external_data.csv">外部数据</a> · <a href="research/ext/link_audit.csv">外链核查记录</a> · <a href="research/sources.csv">来源索引</a> · <a href="assets/data/story.json">图表数据 JSON</a></p>
+        <p><b>研究设计</b>　以招聘启事内容分析刻画“岗位要什么”，以教育部专业备案结果逐行统计刻画“专业怎么变”，以项目简章与课程表刻画“课表写了什么、要花多少”，再以公开调查和报道中的学生原话呈现学生的处境。全文不使用虚构人物或模拟数据。</p>
+        <p><b>招聘启事</b>　<span id="m-jd">按五类雇主分层收集招聘启事原文</span>，逐条判断任职要求与优先条件中是否直接点名13项能力，另对专业要求按“限定／优先／未提或不限”编码。互联网岗位分为内容岗与数据分析岗。全部原文逐条存档，可下载。</p>
+        <p><b>编码信度</b>　关键词规则编码后，对“AI”“数据”等易混词逐条回到原文复核（如“AI”指 Adobe Illustrator、“人工智能”作为报道领域、“经济新闻部”作为部门名称的情况不计入能力）。5条外企启事为英文原文，用对应的英文关键词编码。</p>
+        <p><b>专业调整</b>　逐行解析教育部2019—2024年度《普通高等学校本科专业备案和审批结果》附件，提取新闻传播学类（0503）专业点365条；2019年度扫描件经OCR后逐行对照原图复核。</p>
+        <p><b>路径成本</b>　学分、收费、上课时间、学制均取自学校简章与招生通知；课时按每学分16学时折算；费用只计公开收费。资格认可取自各地公务员招录公告与指南、北京市考职位表、中央媒体招聘公告的原文条款。</p>
+        <p><b>学生处境</b>　调查数据取自中国青年报·中青校媒微专业调查（2026）、中国高校传媒联盟双学位调查（2019）与光明日报联合调研组调查（2026），各调查样本与口径不同，未作跨调查比较。学生原话均取自公开报道（中国青年报、三联生活周刊、高校官网），逐字引用并与原文核对，注明出处；其中只有一位是北京高校新传学生，其余为外地高校或修读新闻学的外专业学生。第三章三张周表依据学校简章与招聘启事写明的时间要求绘制，不代表某一位学生的实际日程。</p>
+        <p class="downloads">下载底表：<a href="research/jd_all.csv">招聘原文</a> · <a href="research/jd_skill_matrix.csv">能力编码矩阵</a> · <a href="research/courses.csv">课程（43门）</a> · <a href="research/moe/moe_0503_rows.csv">教育部新传类专业点（365条）</a> · <a href="research/recognition.csv">资格认可条款</a> · <a href="research/paths/path_costs.jsonl">路径成本原文</a> · <a href="research/surveys/surveys.csv">调查数据</a> · <a href="research/sources.csv">来源索引</a> · <a href="assets/data/story.json">图表数据 JSON</a></p>
       </div>
     </details>
 
@@ -375,9 +334,7 @@
 
     <div class="credits">
       <p class="credits-label"><span>制作团队</span></p>
-      <ul class="team">
-        <li>桂梦倩</li><li>黄林欣</li><li>董佳萌</li>
-      </ul>
+      <ul class="team"><li>桂梦倩</li><li>黄林欣</li><li>董佳萌</li></ul>
       <p class="credits-date">2026 · 北京</p>
       <a class="totop" href="#s0" aria-label="回到页首"><span>↑</span>回到页首</a>
     </div>
