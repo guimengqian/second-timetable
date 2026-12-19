@@ -177,10 +177,11 @@
           row.append('span').style('color', C.ink).style('font-weight', 600).text(v ? (+v).toLocaleString() + unit : (r[k + '_note'] || '—'));
         });
         card.append('div').style('margin-top', '8px').style('font-size', '12.5px').html(`<b style="color:${vcol[r.recog] || C.ink}">${esc(r.recog_icon)} ${esc(r.recog)}</b> · ${esc(r.credential)}`);
+        const iv = ivLine(r.name); if (iv) card.append('div').attr('class', 'iv-path' + (iv.pending ? ' pending' : '')).text(iv.text);
       });
       return;
     }
-    const L = 220, Rw = 196, T = 40, rowH = 74, cw = (W - L - Rw) / cols.length, H = T + P.rows.length * rowH + 4, s = svg(el, W, H);
+    const L = 220, Rw = 196, T = 40, rowH = 96, cw = (W - L - Rw) / cols.length, H = T + P.rows.length * rowH + 4, s = svg(el, W, H);
     cols.forEach(([label], j) => text(s, L + j * cw + 4, 18, label, 12.5, C.muted).attr('font-weight', 600));
     text(s, W - Rw + 8, 18, '凭证 · 资格审查', 12.5, C.muted).attr('font-weight', 600);
     P.rows.forEach((r, i) => {
@@ -198,9 +199,18 @@
       });
       text(g, W - Rw + 8, y + 18, `${r.recog_icon} ${r.recog}`, 14, vcol[r.recog] || C.ink).attr('font-weight', 700);
       wrap(g, W - Rw + 8, y + 37, r.credential, Rw - 12, 11.5, C.text);
+      const iv = ivLine(r.name);
+      if (iv) text(g, 10, y + 76, iv.text, 12, iv.pending ? '#8a5a00' : C.coralD).attr('font-weight', 600);
       bindTip(g, () => `<b>${r.name}</b>（${r.where}）<br>${cols.map(([l, k, u]) => `${l}：${r[k] ? (+r[k]).toLocaleString() + u : r[k + '_note'] || '—'}`).join('<br>')}<br>凭证：${r.credential}<br>${r.basis || ''}`);
     });
     const srcEl = document.getElementById('paths-src'); if (srcEl && P.src) srcEl.textContent = '资料来源：' + P.src;
+  }
+  // 路径表里每条路对应的受访者（js/interviews.js 写入 window.ivByPath）
+  function ivLine(path) {
+    const rs = (window.ivByPath || {})[path]; if (!rs || !rs.length) return null;
+    const SC = {'北京大学': '北大', '中国人民大学': '人大', '中国传媒大学': '中传', '中央民族大学': '民大'};
+    const pending = rs.some(r => !r.done);
+    return {pending, text: '受访者：' + rs.map(r => `${r.alias}（${SC[r.school] || r.school}${r.direction === '没报或退出' ? '，没报' : ''}）`).join('、') + (pending ? ' · 待访谈' : '')};
   }
   function recog(el, D, W) {
     const R = D.recognition; if (!R) return;
@@ -320,6 +330,7 @@
     render(); window.refreshScroll?.();
     let timer;
     const observer = new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(render, 120); });
+    addEventListener('iv-ready', () => { charts.forEach(c => { if (c.fn === paths) c.width = 0; }); render(); });
     charts.forEach(c => observer.observe(c.el));
   }).catch(err => {
     console.error(err);

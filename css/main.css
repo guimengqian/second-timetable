@@ -422,3 +422,44 @@ a.totop span { display: inline-grid; place-items: center; width: 24px; height: 2
 .wk-sum b { font-size: 22px; white-space: nowrap; }
 .wk-sum b small { font-size: 12px; margin-left: 1px; }
 .wk-sum div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------------------------------------------------------------- 15人访谈 */
+#iv-progress { position: fixed; left: 16px; bottom: 16px; z-index: 45; background: #fff4cf; border: 1px dashed #d9a400; color: #6b4a00; font-size: 12.5px; line-height: 1.6; padding: 8px 12px; border-radius: 8px; max-width: 260px; box-shadow: 0 4px 14px rgba(39,50,61,.08); }
+#iv-progress b { color: #3d2c00; }
+#iv-progress small { display: block; color: #8a6a1f; font-size: 11.5px; }
+.iv { margin: 26px 0 30px; }
+.iv.quote { padding: 16px 20px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--coral); border-radius: 0 10px 10px 0; }
+.iv.quote p { margin: 0 0 6px; font-size: 17px; line-height: 1.85; color: var(--ink); }
+.iv.quote cite { font-style: normal; font-size: 13px; color: var(--muted); }
+.iv.pending { padding: 14px 18px; background: #fffaf0; border: 1.5px dashed #d9a400; border-radius: 10px; }
+.iv.pending .tag, .wk-empty .tag { display: inline-block; font-size: 11.5px; font-weight: 700; color: #8a5a00; background: #fff0c2; border-radius: 3px; padding: 0 6px; margin-right: 8px; }
+.iv.pending b { color: var(--ink); font-size: 15px; }
+.iv.pending .who-line { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.iv.pending p { margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: #6b5a2e; }
+.iv.pending p::before { content: "要问："; font-weight: 700; }
+.wide-pending p::before { content: none !important; }
+.sub-h { font-size: 19px; color: var(--ink); margin: 46px 0 14px; letter-spacing: .04em; }
+.next3 { display: grid; grid-template-columns: 1fr; gap: 0; }
+.next3 .iv { margin: 8px 0; }
+.suggest { display: grid; gap: 12px; margin: 0 0 40px; }
+.suggest > p { margin: 0; padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 15px; line-height: 1.8; color: var(--ink); }
+.suggest cite, .kun-voices cite { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+.kun-voices { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.kun-voices p { margin: 0 0 8px !important; font-size: 13px !important; color: var(--ink) !important; }
+.kun-voices .pending-line { color: #8a5a00 !important; font-size: 12px !important; }
+.pp.pending { border-style: dashed; border-color: #d9a400; background: #fffaf0; }
+.pp .hrs.pend { color: #8a5a00; font-weight: 700; justify-content: flex-start; }
+.wk.pending { border-style: dashed; border-color: #d9a400; background: #fffaf0; }
+.wk-empty { min-height: 200px; display: flex; flex-direction: column; justify-content: center; }
+.wk-empty p { font-size: 13.5px; line-height: 1.8; color: #6b5a2e; margin: 8px 0 0; }
+.week-head-2 { margin-top: 44px; }
+.iv-path { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--coral-d); }
+.iv-path.pending { color: #8a5a00; }
+#cast .card em.pend { display: block; font-style: normal; color: #8a5a00; font-weight: 700; margin-top: 4px; }
+@media (max-width: 760px) { #iv-progress { left: 8px; right: 8px; bottom: 70px; max-width: none; } }
+#draft-banner { position: sticky; top: 0; z-index: 60; background: #b3261e; color: #fff; font-size: 13.5px; line-height: 1.6; padding: 8px 16px; text-align: center; }
+#draft-banner b { margin-right: 10px; padding: 1px 8px; background: #fff; color: #b3261e; border-radius: 3px; }
+body.draft-mode #topbar { top: 37px; }
+.draft-tag { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: #b3261e; border-radius: 3px; padding: 0 6px; margin-bottom: 6px; }
+body.draft-mode .pp, body.draft-mode #weeks-real .wk, body.draft-mode #fig-worth { outline: 2px dashed rgba(179,38,30,.45); outline-offset: 2px; }
+body.draft-mode #fig-panel figcaption b::after, body.draft-mode #fig-worth figcaption b::after, body.draft-mode .week-head-2 h3::after { content: "（示意）"; color: #b3261e; }

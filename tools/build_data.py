@@ -213,6 +213,25 @@ def students_block():
     return rows
 
 
+def interviews_block(sub=""):
+    """15人访谈：research/interviews/ 下的样本表、叙事片段与一周日程。未完成的访谈保留为空，页面显示“待访谈”。"""
+    base = ("interviews", sub) if sub else ("interviews",)
+    rows = read(R(*base, "sample.csv"))
+    for r in rows:
+        r["done"] = r["status"] in ("已访谈", "示意")
+        for k in ("weekly_hours", "extra_cost_yuan", "worth"):
+            v = r.get(k, "")
+            r[k] = (int(float(v)) if float(v).is_integer() else float(v)) if v else None
+    slots = {r["slot"]: r for r in read(R(*base, "slots.csv"))}
+    weeks = {}
+    for w in read(R(*base, "weeks.csv")):
+        weeks.setdefault(w["person"], []).append([int(w["day"]), int(w["start"]), int(w["end"]), w["category"], w["activity"]])
+    done = sum(r["done"] for r in rows)
+    filled = sum(bool(v["text"].strip()) for v in slots.values())
+    return {"rows": rows, "n": len(rows), "n_done": done, "slots": slots, "n_slots": len(slots), "n_slots_filled": filled,
+            "weeks": weeks, "complete": done == len(rows) and filled == len(slots) and all(p in weeks for p in ("A", "B", "C"))}
+
+
 def recognition_block():
     rows = read(R("recognition.csv"))
     creds, gates = [], []
@@ -264,6 +283,10 @@ def main():
     }
     data["surveys"] = surveys_block()
     data["students"] = students_block()
+    data["interviews"] = interviews_block()
+    # 内部参考用的示意稿（页面加 ?draft 才显示，并整页标注“示意，非真实访谈”）
+    if os.path.exists(R("interviews", "draft", "sample.csv")):
+        data["interviews_draft"] = interviews_block("draft")
     data["recognition"] = recognition_block()
     data["paths"] = paths_block()
     data["voices"] = voices_block()
@@ -274,6 +297,8 @@ def main():
     os.makedirs(os.path.join(ROOT, "assets", "data"), exist_ok=True)
     with open(os.path.join(ROOT, "assets", "data", "story.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
+    iv = data["interviews"]
+    print(f"访谈 {iv['n_done']}/{iv['n']} 人，叙事片段 {iv['n_slots_filled']}/{iv['n_slots']}，主线一周 {len(iv['weeks'])}/3")
     j = data["jobs"]
     print("JD", j["n_total"], [(g["key"], g["n"]) for g in j["groups"]], "employers", j["n_employers"], j["date_range"], j["recruit_type"])
     for mrow in j["majors"]:

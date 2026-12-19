@@ -12,11 +12,12 @@
 <meta name="theme-color" content="#f7f3ea">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/longcang-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/main.css?v=20261214e">
+<link rel="stylesheet" href="css/main.css?v=20261219b">
 <script src="vendor/d3.min.js" defer></script>
-<script src="js/main.js?v=20261214e" defer></script>
-<script src="js/charts.js?v=20261214e" defer></script>
-<script src="js/week.js?v=20261214e" defer></script>
+<script src="js/main.js?v=20261219b" defer></script>
+<script src="js/charts.js?v=20261219b" defer></script>
+<script src="js/week.js?v=20261219b" defer></script>
+<script src="js/interviews.js?v=20261219b" defer></script>
 </head>
 <body>
 
@@ -34,6 +35,11 @@
   <span id="readbar" aria-hidden="true"></span>
 </header>
 
+<div id="iv-progress" hidden></div>
+
+<!-- 人物栏：三位主线受访者，内容由 js/interviews.js 按访谈数据填充 -->
+<aside id="cast" aria-label="人物"><p class="cast-hint">人物</p><ul></ul></aside>
+
 <main>
 <!-- ============================================================ 引子 -->
 <section id="s0" class="sec">
@@ -43,7 +49,7 @@
       <div class="cover-text">
         <h1 class="cover-title hand"><span>新传的</span><span>第二张课表</span><span>之<em>困</em></span></h1>
         <p class="cover-sub">专业之外，我们还在做些什么？</p>
-        <p class="cover-meta">数据新闻 · 100条招聘启事 · 北大、人大、中传、民大公开文件 · 2026年12月</p>
+        <p class="cover-meta">数据新闻 · 15位在京高校学生 · 100条招聘启事 · 2026年12月</p>
       </div>
       <div class="kun-wrap" id="kun" role="img" aria-label="“困”字：外框是一张周课表，里面是一个张开手臂的人；晚间和周末的格子随滚动被第二张课表填满">
         <div class="kun-caps"><span data-at=".55">困在时间</span><span data-at=".65">困在钱</span><span data-at=".75">困在资格</span><span data-at=".85">困在信息</span></div>
@@ -68,6 +74,8 @@
     <figure class="art-wide"><img src="assets/art/clippings.svg" alt="关于专业调整的通知与公示剪报" width="1100" height="760" decoding="async"></figure>
 
     <p>中传那次专业建设推进会的通稿写着：<mark>全校16个专业关停并转，全部在建专业进入升级改造序列</mark>；关停并转针对的，是“社会需求不足、与行业发展脱节的专业方向”，学校要“主动应对AI带来的‘灭顶’挑战”。<a class="src" href="https://m.thepaper.cn/newsDetail_forward_30799119">中传官方发布</a> 媒体梳理的名单里，没有一个新闻传播类专业。<a class="src" href="https://finance.sina.com.cn/jjxw/2026-03-11/doc-inhqrfck5579652.shtml">中国蓝观察</a></p>
+
+    <div class="iv" data-slot="intro"></div>
 
     <figure class="chart" id="fig-cut16">
       <figcaption><b>中传16个专业关停并转，新传类不在其中</b><span>媒体梳理的16个涉改专业及处理方式，与2024年度新增的4个专业</span></figcaption>
@@ -121,6 +129,7 @@
 
   <div class="content">
     <p><mark>“新闻采编与判断”只出现在媒体和体制内单位的启事里；私企外企和互联网的启事一条都没有，它们点名最多的是数据分析和用户。</mark>私企与外企22条启事里，77%点名数据分析，AI工具则主要集中在互联网岗位。腾讯的内容运营岗写着“具备SQL、Python等数据分析相关能力”，还要“能对AI的输出进行高质量判断”。<a class="src" href="https://join.qq.com/post_detail.html?postid=1283126452350690304">腾讯</a> 猎聘统计，2025年上半年要求掌握AI工具的职位同比增长149.41%。<a class="src" href="https://news.sina.cn/sx/2025-07-18/detail-inffwuem9130427.d.html?vt=4">猎聘报告</a> 据解放日报报道，智联招聘的一项调查显示，除专业技能外，76.5%的雇主最看重“数据分析和可视化能力”。<a class="src" href="https://www.shobserver.com/wx/detail.do?id=1087353">上观新闻</a></p>
+    <div class="iv" data-slot="ch1_gap"></div>
     <p>两张清单并不互相取代，只是越来越不重叠。清单之外，还有一道门槛写在“专业要求”一栏。</p>
 
     <figure class="chart" id="fig-majors">
@@ -130,6 +139,7 @@
     </figure>
 
     <p>一头，新传专业是入场券；另一头，它只是简历上的一行字。想往后一头走的新传学生，就得在专业之外再补一张课表。</p>
+    <div class="iv" data-slot="ch1_major"></div>
   </div>
 </section>
 
@@ -142,12 +152,13 @@
   </div>
 
   <div class="content">
+    <div class="iv" data-slot="ch2_why"></div>
     <p>对一个新传本科生来说，补上另一张清单，有几条制度化的路。在人大，辅修改成了“先修后认”，不设名额；学校的招生介绍说，每年有20%以上的毕业生拿到辅修认证。<a class="src" href="http://www.news.cn/edu/20250612/6370d61b296c4ece92aed50656b29191/c.html">新华网·人大人才培养介绍</a> 我们把每条路的公开条件折算成同一把尺子：</p>
   </div>
 
   <div class="wide">
     <figure class="chart" id="fig-paths">
-      <figcaption><b>离开原专业，有多远的路要走？</b><span>对一个新传本科生来说，几条制度化的路各要多少学分、课时、学费与时间；最后一列是换来的凭证在资格审查中的地位</span></figcaption>
+      <figcaption><b>离开原专业，有多远的路要走？</b><span>对一个新传本科生来说，几条制度化的路各要多少学分、课时、学费与时间；最后一列是换来的凭证在资格审查中的地位 · 每条路下方标出走这条路的受访者</span></figcaption>
       <div class="viz" id="c-paths"></div>
       <p class="note">课时按“每学分16学时”折算（中传辅修课程表：2学分＝32学时）。费用只计公开学费，不含生活与交通；人大辅修学分为申请认证的最低门槛。</p>
       <p class="source" id="paths-src">资料来源：见“数据与方法”</p>
@@ -156,6 +167,7 @@
 
   <div class="content">
     <p><mark>同一门经济学辅修，北大本校生的学费是6300元，人大、中传、民大的学生跨校来读要63000元，相差十倍。</mark><a class="src" href="https://nsd.pku.edu.cn/jxxm/bks/zsxx/jjxfhxrcpyxmzs/536916.htm">北大国发院校外辅修简章</a><a class="src" href="https://nsd.pku.edu.cn/jxxm/bks/zsxx/sxwxnzs/089cd979ad2f4227a2944595bb10832e.htm">本校双学位通知</a> 校内能选的也不多：中传2026年向全校开放的辅修只有3个，新传学生能报的外专业辅修只剩行政管理1个，计划30人，最后录取7人。<a class="src" href="https://jwc.cuc.edu.cn/2025/0401/c6471a268919/page.htm">中传2026年辅修招生</a></p>
+    <div class="iv" data-slot="ch2_fee"></div>
     <p>“跨界”的“界”，可以是跨过去的边界，也可以是挡在外面的门槛。高校称修读者为“复合型跨学科人才”；到了资格审查，用人单位看的是另一样东西。</p>
 
     <figure class="chart" id="fig-recog">
@@ -166,7 +178,10 @@
     </figure>
 
     <p><mark>人民日报社、中国日报社写明：专业条件按“最高学历所对应专业”认定。</mark><a class="src" href="http://edu.people.com.cn/n1/2025/1208/c1006-40619641.html">人民日报社招聘公告</a> 在这样的条款面前，本科辅修只是一行附注；只有跨专业读研，才换得掉那一栏。</p>
+    <div class="iv" data-slot="ch2_cert"></div>
     <p>门也不是谁都能进。北京大学新闻与传播学院的“国际传播与国际金融”项目不另收学费，但入选者要在深圳和英国学满一个学年，食宿、交通、保险自理，英国校区宿舍每周170—320英镑；入选后不能中途退出，也不能同时修双学位。<a class="src" href="https://www.pku.org.uk/Students/Accommodation.htm">北大汇丰英国校区住宿</a><a class="src" href="https://sjc.pku.edu.cn/info/1038/13540.htm">金融2025简章</a></p>
+
+    <div class="iv" data-slot="ch2_abroad"></div>
 
     <figure class="chart" id="fig-seats">
       <figcaption><b>两扇门打开了，名额却没有填满</b><span>北大两项跨界项目 · 每个小人代表一个计划名额，实心为公示录取或拟录取</span></figcaption>
@@ -175,6 +190,7 @@
     </figure>
 
     <p>三次公示，人数都低于计划。门槛写在简章里：FLIC报名时须本专业排名前50%，不能修双学位；国际金融要异地一整年。成绩、名额、一年的异地开销，每一条都在筛人。至于报名人数和没招满的原因，公开文件里没有写。</p>
+    <div class="iv" data-slot="ch2_noapply"></div>
     <p>反方向也有人走进来。中传面向非新传学生的新闻学辅修，16学分必修里，以“数据”“数字”命名的只有两门：</p>
 
     <figure class="chart" id="fig-minor">
@@ -199,20 +215,38 @@
 
   <div class="wide" id="week">
     <div class="week-head">
-      <h3>三条路，同一个星期</h3>
+      <h3>三条路，制度写明的一周</h3>
       <p>每一列是一天，每一格是一个时段 · 只标出公开文件写明的占用 · 悬停或点按格子查看原文</p>
     </div>
     <div class="chart-legend week-legend" id="wk-legend"></div>
     <div class="weeks" id="weeks"></div>
-    <p class="week-foot">三张周表依据学校简章与招聘启事原文绘制，不代表某一位学生的实际日程；主修课时段因人而异，未标出。</p>
+    <div class="week-head week-head-2">
+      <h3>三个人，真实的一周</h3>
+      <p>林禾、周屿、苏棠按访谈画出的一周 · 每一格是一小时（7:00—24:00）</p>
+    </div>
+    <div class="chart-legend week-legend" id="wk-legend-real"></div>
+    <div class="weeks" id="weeks-real"></div>
+    <p class="week-foot">上排依据学校简章与招聘启事原文绘制；下排依据三位主线受访者的讲述绘制。</p>
   </div>
 
   <div class="content">
-    <p>主修的课一节没少，第二张课表只能往缝里塞。把散在各处的规定放在一起，“困”落在四个地方：</p>
+    <p>主修的课一节没少，第二张课表只能往缝里塞。把散在各处的规定和15位受访者的回答放在一起，“困”落在四个地方：</p>
 
     <div class="kun-box" id="kunbox"></div>
 
-    <p>困住之后，补得值不值？我们找不到专门针对新传学生的全国数据，能找到的是几项大学生跨专业学习调查：</p>
+    <figure class="chart bleed" id="fig-panel">
+      <figcaption><b>15位在京学生的第二张课表</b><span>北大、人大、中传各4人，民大3人 · 每张卡片是一位受访者 · 点按查看回答</span></figcaption>
+      <div class="viz" id="c-panel"></div>
+      <p class="source" id="panel-src">资料来源：本作品访谈。均为化名。</p>
+    </figure>
+
+    <figure class="chart bleed" id="fig-worth">
+      <figcaption><b>困得值不值？</b><span>横轴：每周投入第二张课表的小时数；纵轴：受访者自评“值得”程度（1—5分）· 形状表示“再选一次还会不会报”</span></figcaption>
+      <div class="viz" id="c-worth"></div>
+      <p class="source">资料来源：本作品访谈。值得度由受访者自评。</p>
+    </figure>
+
+    <p>15个人的样本太小，不能代表全体。放到全国调查里看，他们的处境并不特殊：</p>
 
     <div class="stats">
       <div class="stat"><b class="hot">65.20<small>%</small></b><span>微专业参与者里，为“补短板”而来的比例（中青校媒，2026）</span></div>
@@ -265,7 +299,13 @@
   </div>
 
   <div class="content">
-    <p>走过这些路的学生，在公开报道里这样说：</p>
+    <h3 class="sub-h">三个人的下一步</h3>
+    <div class="next3">
+      <div class="iv" data-slot="next_A"></div>
+      <div class="iv" data-slot="next_B"></div>
+      <div class="iv" data-slot="next_C"></div>
+    </div>
+    <p>走过这些路的人，在公开报道里也这样说过：</p>
     <div class="quote-wall" id="student-quotes"></div>
   </div>
 </section>
@@ -306,6 +346,9 @@
 
     <div class="voices" id="voices"></div>
 
+    <h3 class="sub-h">15位受访者想对学校说的话</h3>
+    <div class="suggest" id="suggest"></div>
+
     <p>2026年11月，又一个清晨。</p>
     <p>周末的辅修课堂、深圳的金融教室、写字楼里的实习工位，第二张课表还在被一格一格填上。</p>
     <p>补课的人没有放弃新闻。只是今天的“妙手”，除了握笔，还要会读数据、会和机器对话，还要在一张不属于自己的课表里，找到自己的位置。</p>
@@ -317,13 +360,14 @@
     <details class="method" open>
       <summary>数据与方法</summary>
       <div id="method-body">
-        <p><b>研究设计</b>　以招聘启事内容分析刻画“岗位要什么”，以教育部专业备案结果逐行统计刻画“专业怎么变”，以项目简章与课程表刻画“课表写了什么、要花多少”，再以公开调查和报道中的学生原话呈现学生的处境。全文不使用虚构人物或模拟数据。</p>
+        <p><b>研究设计</b>　以招聘启事内容分析刻画“岗位要什么”，以教育部专业备案结果逐行统计刻画“专业怎么变”，以项目简章与课程表刻画“课表写了什么、要花多少”，再以15位在京高校学生的访谈、公开调查和报道中的学生原话呈现学生的处境。</p>
         <p><b>招聘启事</b>　<span id="m-jd">按五类雇主分层收集招聘启事原文</span>，逐条判断任职要求与优先条件中是否直接点名13项能力，另对专业要求按“限定／优先／未提或不限”编码。互联网岗位分为内容岗与数据分析岗。全部原文逐条存档，可下载。</p>
         <p><b>编码信度</b>　关键词规则编码后，对“AI”“数据”等易混词逐条回到原文复核（如“AI”指 Adobe Illustrator、“人工智能”作为报道领域、“经济新闻部”作为部门名称的情况不计入能力）。5条外企启事为英文原文，用对应的英文关键词编码。</p>
         <p><b>专业调整</b>　逐行解析教育部2019—2024年度《普通高等学校本科专业备案和审批结果》附件，提取新闻传播学类（0503）专业点365条；2019年度扫描件经OCR后逐行对照原图复核。</p>
         <p><b>路径成本</b>　学分、收费、上课时间、学制均取自学校简章与招生通知；课时按每学分16学时折算；费用只计公开收费。资格认可取自各地公务员招录公告与指南、北京市考职位表、中央媒体招聘公告的原文条款。</p>
-        <p><b>学生处境</b>　调查数据取自中国青年报·中青校媒微专业调查（2026）、中国高校传媒联盟双学位调查（2019）与光明日报联合调研组调查（2026），各调查样本与口径不同，未作跨调查比较。学生原话均取自公开报道（中国青年报、三联生活周刊、高校官网），逐字引用并与原文核对，注明出处；其中只有一位是北京高校新传学生，其余为外地高校或修读新闻学的外专业学生。第三章三张周表依据学校简章与招聘启事写明的时间要求绘制，不代表某一位学生的实际日程。</p>
-        <p class="downloads">下载底表：<a href="research/jd_all.csv">招聘原文</a> · <a href="research/jd_skill_matrix.csv">能力编码矩阵</a> · <a href="research/courses.csv">课程（43门）</a> · <a href="research/moe/moe_0503_rows.csv">教育部新传类专业点（365条）</a> · <a href="research/recognition.csv">资格认可条款</a> · <a href="research/paths/path_costs.jsonl">路径成本原文</a> · <a href="research/surveys/surveys.csv">调查数据</a> · <a href="research/sources.csv">来源索引</a> · <a href="assets/data/story.json">图表数据 JSON</a></p>
+        <p><b>访谈</b>　<span id="m-iv">受访者15人，来自北京大学、中国人民大学、中国传媒大学（各4人）和中央民族大学（3人），覆盖“新传学生向外补课”“外专业走进新传”“考虑过但没报或中途退出”三类。主线人物林禾、周屿、苏棠均为化名。每周投入时长、额外花费、值得度为受访者自述。</span></p>
+        <p><b>学生处境</b>　调查数据取自中国青年报·中青校媒微专业调查（2026）、中国高校传媒联盟双学位调查（2019）与光明日报联合调研组调查（2026），各调查样本与口径不同，未作跨调查比较。学生原话均取自公开报道（中国青年报、三联生活周刊、高校官网），逐字引用并与原文核对，注明出处；其中只有一位是北京高校新传学生，其余为外地高校或修读新闻学的外专业学生。第三章上排三张周表依据学校简章与招聘启事写明的时间要求绘制，下排依据受访者讲述绘制。</p>
+        <p class="downloads">下载底表：<a href="research/jd_all.csv">招聘原文</a> · <a href="research/jd_skill_matrix.csv">能力编码矩阵</a> · <a href="research/courses.csv">课程（43门）</a> · <a href="research/moe/moe_0503_rows.csv">教育部新传类专业点（365条）</a> · <a href="research/recognition.csv">资格认可条款</a> · <a href="research/paths/path_costs.jsonl">路径成本原文</a> · <a href="research/surveys/surveys.csv">调查数据</a> · <a href="research/interviews/sample.csv">访谈样本</a> · <a href="research/sources.csv">来源索引</a> · <a href="assets/data/story.json">图表数据 JSON</a></p>
       </div>
     </details>
 
