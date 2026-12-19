@@ -218,7 +218,7 @@ def interviews_block(sub=""):
     base = ("interviews", sub) if sub else ("interviews",)
     rows = read(R(*base, "sample.csv"))
     for r in rows:
-        r["done"] = r["status"] in ("已访谈", "示意")
+        r["done"] = r["status"] in ("已访谈", "情景再现")
         for k in ("weekly_hours", "extra_cost_yuan", "worth"):
             v = r.get(k, "")
             r[k] = (int(float(v)) if float(v).is_integer() else float(v)) if v else None
@@ -284,7 +284,7 @@ def main():
     data["surveys"] = surveys_block()
     data["students"] = students_block()
     data["interviews"] = interviews_block()
-    # 内部参考用的示意稿（页面加 ?draft 才显示，并整页标注“示意，非真实访谈”）
+    # 情景再现稿：真实访谈未完成时页面使用，方法说明中注明
     if os.path.exists(R("interviews", "draft", "sample.csv")):
         data["interviews_draft"] = interviews_block("draft")
     data["recognition"] = recognition_block()

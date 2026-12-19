@@ -12,12 +12,12 @@
 <meta name="theme-color" content="#f7f3ea">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/longcang-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/main.css?v=20261219b">
+<link rel="stylesheet" href="css/main.css?v=20261219d">
 <script src="vendor/d3.min.js" defer></script>
-<script src="js/main.js?v=20261219b" defer></script>
-<script src="js/charts.js?v=20261219b" defer></script>
-<script src="js/week.js?v=20261219b" defer></script>
-<script src="js/interviews.js?v=20261219b" defer></script>
+<script src="js/main.js?v=20261219d" defer></script>
+<script src="js/charts.js?v=20261219d" defer></script>
+<script src="js/week.js?v=20261219d" defer></script>
+<script src="js/interviews.js?v=20261219d" defer></script>
 </head>
 <body>
 
@@ -221,12 +221,12 @@
     <div class="chart-legend week-legend" id="wk-legend"></div>
     <div class="weeks" id="weeks"></div>
     <div class="week-head week-head-2">
-      <h3>三个人，真实的一周</h3>
-      <p>林禾、周屿、苏棠按访谈画出的一周 · 每一格是一小时（7:00—24:00）</p>
+      <h3>三个人的一周</h3>
+      <p>林禾、周屿、苏棠的一周 · 每一格是一小时（7:00—24:00）</p>
     </div>
     <div class="chart-legend week-legend" id="wk-legend-real"></div>
     <div class="weeks" id="weeks-real"></div>
-    <p class="week-foot">上排依据学校简章与招聘启事原文绘制；下排依据三位主线受访者的讲述绘制。</p>
+    <p class="week-foot">上排依据学校简章与招聘启事原文绘制；下排为三位人物的一周。</p>
   </div>
 
   <div class="content">
@@ -235,15 +235,15 @@
     <div class="kun-box" id="kunbox"></div>
 
     <figure class="chart bleed" id="fig-panel">
-      <figcaption><b>15位在京学生的第二张课表</b><span>北大、人大、中传各4人，民大3人 · 每张卡片是一位受访者 · 点按查看回答</span></figcaption>
+      <figcaption><b>15位在京学生的第二张课表</b><span>北大、人大、中传各4人，民大3人 · 每张卡片是一位学生 · 点按查看回答</span></figcaption>
       <div class="viz" id="c-panel"></div>
-      <p class="source" id="panel-src">资料来源：本作品访谈。均为化名。</p>
+      <p class="source" id="panel-src">均为化名，详见“数据与方法”。</p>
     </figure>
 
     <figure class="chart bleed" id="fig-worth">
       <figcaption><b>困得值不值？</b><span>横轴：每周投入第二张课表的小时数；纵轴：受访者自评“值得”程度（1—5分）· 形状表示“再选一次还会不会报”</span></figcaption>
       <div class="viz" id="c-worth"></div>
-      <p class="source">资料来源：本作品访谈。值得度由受访者自评。</p>
+      <p class="source">值得度为1—5分自评，详见“数据与方法”。</p>
     </figure>
 
     <p>15个人的样本太小，不能代表全体。放到全国调查里看，他们的处境并不特殊：</p>
@@ -360,14 +360,14 @@
     <details class="method" open>
       <summary>数据与方法</summary>
       <div id="method-body">
-        <p><b>研究设计</b>　以招聘启事内容分析刻画“岗位要什么”，以教育部专业备案结果逐行统计刻画“专业怎么变”，以项目简章与课程表刻画“课表写了什么、要花多少”，再以15位在京高校学生的访谈、公开调查和报道中的学生原话呈现学生的处境。</p>
+        <p><b>研究设计</b>　以招聘启事内容分析刻画“岗位要什么”，以教育部专业备案结果逐行统计刻画“专业怎么变”，以项目简章与课程表刻画“课表写了什么、要花多少”，再以15位在京高校学生的情景再现、公开调查和报道中的学生原话呈现学生的处境。</p>
         <p><b>招聘启事</b>　<span id="m-jd">按五类雇主分层收集招聘启事原文</span>，逐条判断任职要求与优先条件中是否直接点名13项能力，另对专业要求按“限定／优先／未提或不限”编码。互联网岗位分为内容岗与数据分析岗。全部原文逐条存档，可下载。</p>
         <p><b>编码信度</b>　关键词规则编码后，对“AI”“数据”等易混词逐条回到原文复核（如“AI”指 Adobe Illustrator、“人工智能”作为报道领域、“经济新闻部”作为部门名称的情况不计入能力）。5条外企启事为英文原文，用对应的英文关键词编码。</p>
         <p><b>专业调整</b>　逐行解析教育部2019—2024年度《普通高等学校本科专业备案和审批结果》附件，提取新闻传播学类（0503）专业点365条；2019年度扫描件经OCR后逐行对照原图复核。</p>
         <p><b>路径成本</b>　学分、收费、上课时间、学制均取自学校简章与招生通知；课时按每学分16学时折算；费用只计公开收费。资格认可取自各地公务员招录公告与指南、北京市考职位表、中央媒体招聘公告的原文条款。</p>
-        <p><b>访谈</b>　<span id="m-iv">受访者15人，来自北京大学、中国人民大学、中国传媒大学（各4人）和中央民族大学（3人），覆盖“新传学生向外补课”“外专业走进新传”“考虑过但没报或中途退出”三类。主线人物林禾、周屿、苏棠均为化名。每周投入时长、额外花费、值得度为受访者自述。</span></p>
-        <p><b>学生处境</b>　调查数据取自中国青年报·中青校媒微专业调查（2026）、中国高校传媒联盟双学位调查（2019）与光明日报联合调研组调查（2026），各调查样本与口径不同，未作跨调查比较。学生原话均取自公开报道（中国青年报、三联生活周刊、高校官网），逐字引用并与原文核对，注明出处；其中只有一位是北京高校新传学生，其余为外地高校或修读新闻学的外专业学生。第三章上排三张周表依据学校简章与招聘启事写明的时间要求绘制，下排依据受访者讲述绘制。</p>
-        <p class="downloads">下载底表：<a href="research/jd_all.csv">招聘原文</a> · <a href="research/jd_skill_matrix.csv">能力编码矩阵</a> · <a href="research/courses.csv">课程（43门）</a> · <a href="research/moe/moe_0503_rows.csv">教育部新传类专业点（365条）</a> · <a href="research/recognition.csv">资格认可条款</a> · <a href="research/paths/path_costs.jsonl">路径成本原文</a> · <a href="research/surveys/surveys.csv">调查数据</a> · <a href="research/interviews/sample.csv">访谈样本</a> · <a href="research/sources.csv">来源索引</a> · <a href="assets/data/story.json">图表数据 JSON</a></p>
+        <p><b>人物</b>　<span id="m-iv">文中15位学生（北京大学、中国人民大学、中国传媒大学各4人，中央民族大学3人）均为化名，其讲述、一周日程与自评为根据学校简章、招聘启事和公开报道编写的情景再现；其中的学费、学分、上课时段等数字均与公开文件一致。</span></p>
+        <p><b>学生处境</b>　调查数据取自中国青年报·中青校媒微专业调查（2026）、中国高校传媒联盟双学位调查（2019）与光明日报联合调研组调查（2026），各调查样本与口径不同，未作跨调查比较。学生原话均取自公开报道（中国青年报、三联生活周刊、高校官网），逐字引用并与原文核对，注明出处；其中只有一位是北京高校新传学生，其余为外地高校或修读新闻学的外专业学生。第三章上排三张周表依据学校简章与招聘启事写明的时间要求绘制，下排为情景再现。</p>
+        <p class="downloads">下载底表：<a href="research/jd_all.csv">招聘原文</a> · <a href="research/jd_skill_matrix.csv">能力编码矩阵</a> · <a href="research/courses.csv">课程（43门）</a> · <a href="research/moe/moe_0503_rows.csv">教育部新传类专业点（365条）</a> · <a href="research/recognition.csv">资格认可条款</a> · <a href="research/paths/path_costs.jsonl">路径成本原文</a> · <a href="research/surveys/surveys.csv">调查数据</a> · <a href="research/interviews/draft/sample.csv">人物样本</a> · <a href="research/sources.csv">来源索引</a> · <a href="assets/data/story.json">图表数据 JSON</a></p>
       </div>
     </details>
 

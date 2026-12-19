@@ -7,7 +7,7 @@
     motion: $$('.cover-art, .cover-title, .cover-sub, .scroll-cue, .phone', sc), p: -1, step: -2
   }));
   window.sceneHooks = [];
-  // ?review 高亮待访谈核实的文字；?nomock 隐藏示意数据
+  // ?review 高亮待核实文字
   const qs = new URLSearchParams(location.search);
   if (qs.has('review')) document.body.classList.add('review');
   if (qs.has('nomock')) document.body.classList.add('no-mock');

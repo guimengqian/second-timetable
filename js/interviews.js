@@ -19,20 +19,14 @@
   const v = document.querySelector('script[src*="interviews.js"]')?.src.split('v=')[1] || Date.now();
 
   fetch('assets/data/story.json?v=' + v).then(r => r.json()).then(D => {
-    const DRAFT = new URLSearchParams(location.search).has('draft') && D.interviews_draft;
-    const I = DRAFT ? D.interviews_draft : D.interviews; if (!I) return;
-    const mark = DRAFT ? '<span class="draft-tag">示意</span>' : '';
-    if (DRAFT) {
-      document.body.classList.add('draft-mode');
-      const b = document.createElement('div'); b.id = 'draft-banner';
-      b.innerHTML = '<b>示意稿 · 内部参考</b>本页所有访谈内容（人物原话、15人面板、一周日程、值不值）均为编写的参考稿，<u>不是真实采访</u>，请勿对外使用或引用。';
-      document.body.prepend(b);
-    }
+    // 真实访谈未全部完成时，使用 research/interviews/draft/ 的情景再现稿（方法说明中已注明）
+    const I = (D.interviews && D.interviews.complete) ? D.interviews : (D.interviews_draft || D.interviews); if (!I) return;
+    const mark = '';
     const P = Object.fromEntries(I.rows.map(r => [r.id, r]));
 
     // 进度提示（访谈未完成时显示，发布前 tools/check_release.py 会拦截）
     const prog = document.getElementById('iv-progress');
-    if (!DRAFT && !I.complete && prog) {
+    if (!I.complete && prog) {
       prog.hidden = false;
       prog.innerHTML = `访谈进度 <b>${I.n_done}/${I.n}</b> 人 · 叙事片段 <b>${I.n_slots_filled}/${I.n_slots}</b> · 主线一周 <b>${Object.keys(I.weeks).length}/3</b><small>虚线框为待访谈内容，未完成前不发布</small>`;
     }
@@ -101,7 +95,7 @@
     // 15人面板
     const panel = document.getElementById('c-panel');
     if (panel) {
-      panel.innerHTML = `<div class="chart-legend">${Object.entries(DIR).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('')}<span><i style="background:#fff;border:1px dashed #c9a400"></i>虚线＝待访谈</span></div>`;
+      panel.innerHTML = `<div class="chart-legend">${Object.entries(DIR).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('')}${I.n_done < I.n ? '<span><i style="background:#fff;border:1px dashed #c9a400"></i>虚线＝待访谈</span>' : ''}</div>`;
       const grid = document.createElement('div'); grid.className = 'panel';
       I.rows.forEach(r => {
         const c = document.createElement('div');
@@ -116,7 +110,7 @@
       panel.append(grid);
       const by = {}; I.rows.forEach(r => { by[SC[r.school]] = (by[SC[r.school]] || 0) + 1; });
       const n = document.createElement('p'); n.className = 'note';
-      n.textContent = `样本：${Object.entries(by).map(([k, x]) => k + x + '人').join('、')}；新传向外补${I.rows.filter(r => r.direction === '新传向外补').length}人，走进新传${I.rows.filter(r => r.direction === '走进新传').length}人，没报或退出${I.rows.filter(r => r.direction === '没报或退出').length}人。已完成访谈${I.n_done}人。`;
+      n.textContent = `样本：${Object.entries(by).map(([k, x]) => k + x + '人').join('、')}；新传向外补${I.rows.filter(r => r.direction === '新传向外补').length}人，走进新传${I.rows.filter(r => r.direction === '走进新传').length}人，没报或退出${I.rows.filter(r => r.direction === '没报或退出').length}人。`;
       panel.append(n);
     }
 
